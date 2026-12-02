@@ -43,6 +43,8 @@ button { color: inherit; }
 .dot-cpp, .cpp-icon { background: #e5e8fb; color: #5865bd; }
 .dot-c, .c-icon { background: #dff0ec; color: #317e70; }
 .dot-rust, .rust-icon { background: #f4e3d4; color: #a45b32; }
+.dot-javascript, .javascript-icon { background: #f5edc7; color: #8d7118; }
+.dot-chinese, .chinese-icon { background: #f6e2e0; color: #a74643; }
 .sidebar-bottom { margin-top: auto; }
 .streak-card { padding: 15px 14px 12px; border: 1px solid #e8eadf; border-radius: 11px; background: #fbfcf8; }
 .streak-top { display: flex; align-items: center; gap: 8px; }

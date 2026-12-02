@@ -366,6 +366,174 @@ const courses = {
       }
     ]
   },
+  javascript: {
+    name: "JavaScript", badge: "JS", className: "javascript-icon", level: "Beginner", duration: "18 lessons",
+    description: "Learn JavaScript from browser basics through functions, data, the DOM, asynchronous code, and modules.",
+    lessons: [
+      {
+        title: "Meet JavaScript",
+        description: "Run a first script and see how JavaScript adds behavior to a web page.",
+        content: ["JavaScript is a programming language used in browsers and many other environments. In a web page, a script can respond to user actions and update the document.", "Open the browser's developer console to try small expressions. For a page script, use a script element or a separate .js file so the browser can load your code."],
+        code: "console.log(\"Hello, JavaScript!\");",
+        practice: "Run the message in the browser console, then print a second message of your own.",
+        reference: "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/What_is_JavaScript",
+        referenceTitle: "What is JavaScript?"
+      },
+      {
+        title: "Variables and bindings",
+        description: "Use const by default and let when a binding needs reassignment.",
+        content: ["A const binding cannot be reassigned, while let can be assigned a new value. Prefer const when the binding itself does not need to change.", "A const object can still have its properties changed; const prevents rebinding the variable, not mutation of the object it refers to. Use clear names and initialize values before using them."],
+        code: "const learner = \"Ada\";\nlet lessonsDone = 0;\nlessonsDone += 1;\nconsole.log(`${learner} completed ${lessonsDone} lesson`);",
+        practice: "Track a topic name and a mutable number of completed lessons, then print both.",
+        reference: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/const",
+        referenceTitle: "const"
+      },
+      {
+        title: "Values and data types",
+        description: "Recognize primitive values, objects, and when a value may be missing.",
+        content: ["JavaScript has primitive types such as string, number, boolean, null, undefined, bigint, and symbol. Objects, arrays, and functions are reference values.", "JavaScript is dynamically typed, so a variable can later hold a value of another type. Use typeof when useful, but remember that null is a historical special case and typeof null returns \"object\"."],
+        code: "const score = 42;\nconst ratio = 0.75;\nconst ready = true;\nconst nothing = null;\nconsole.log(typeof score, typeof ready);",
+        practice: "Create one value of type string, number, and boolean, then inspect each with typeof.",
+        reference: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Data_structures",
+        referenceTitle: "JavaScript data types and data structures"
+      },
+      {
+        title: "Operators and comparisons",
+        description: "Calculate values and compare them without accidental type coercion.",
+        content: ["Arithmetic operators calculate numbers, while comparison operators produce booleans. Use === and !== for equality checks because they do not convert the operands to a common type first.", "Logical operators combine conditions. Parentheses help show how a complex expression is grouped and make the intended order easier to review."],
+        code: "const totalMinutes = 45;\nconst lessonCount = 3;\nconst average = totalMinutes / lessonCount;\nconst hasTime = average <= 20;\nconsole.log(average, hasTime, \"3\" === 3);",
+        practice: "Calculate the remainder after dividing 29 tasks among 4 people, and check whether it is zero.",
+        reference: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Expressions_and_operators",
+        referenceTitle: "Expressions and operators"
+      },
+      {
+        title: "Conditions and loops",
+        description: "Choose branches with if and repeat work with for and while.",
+        content: ["An if statement runs code when a condition is truthy. Use else if for additional cases and else for the remaining case.", "A for loop is useful when counting or iterating over an array. A while loop repeats as long as its condition is true, so update the condition's state to avoid an accidental infinite loop."],
+        code: "const scores = [8, 10, 7];\nfor (const score of scores) {\n  if (score >= 9) {\n    console.log(\"Great:\", score);\n  }\n}",
+        practice: "Count how many scores in an array are at least 9 and print the total.",
+        reference: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Control_flow_and_error_handling",
+        referenceTitle: "Control flow and error handling"
+      },
+      {
+        title: "Functions and return values",
+        description: "Package reusable behavior into functions with parameters and results.",
+        content: ["A function can accept parameters and return a value to its caller. Use return to send back a result; code after return in that function does not run.", "Arrow functions provide a concise syntax and are commonly used for short callbacks. Choose a function form that makes the behavior and scope easy to understand."],
+        code: "function average(total, count) {\n  if (count === 0) return 0;\n  return total / count;\n}\n\nconst result = average(30, 3);\nconsole.log(result);",
+        practice: "Write a function that converts a temperature from Celsius to Fahrenheit.",
+        reference: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Functions",
+        referenceTitle: "Functions"
+      },
+      {
+        title: "Arrays and iteration",
+        description: "Store ordered values and transform them with common array methods.",
+        content: ["An array stores an ordered sequence and can grow or shrink. Use indexes to access an item, and check length before assuming a position exists.", "Methods such as map, filter, and find express common transformations and searches. They return results rather than requiring you to manage a loop index by hand."],
+        code: "const scores = [8, 10, 7, 9];\nconst passed = scores.filter((score) => score >= 9);\nconst doubled = scores.map((score) => score * 2);\nconsole.log(passed, doubled);",
+        practice: "Use filter to keep only even numbers and map to double those values.",
+        reference: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array",
+        referenceTitle: "Array"
+      },
+      {
+        title: "Objects and properties",
+        description: "Group related data in objects and read or update their properties.",
+        content: ["An object stores properties as key-value pairs. Dot notation works for known property names; bracket notation is useful when a property name comes from a variable.", "Objects are reference values. Assigning an object to another variable copies the reference, so both names can refer to the same underlying object."],
+        code: "const lesson = {\n  title: \"Arrays\",\n  complete: false,\n};\nlesson.complete = true;\nconsole.log(lesson.title, lesson.complete);",
+        practice: "Create a learner object with a name and a list of completed topics.",
+        reference: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Working_with_objects",
+        referenceTitle: "Working with objects"
+      },
+      {
+        title: "Strings and template literals",
+        description: "Combine text and values while keeping output readable.",
+        content: ["Strings represent text and provide methods for searching, extracting, and transforming it. String methods return new strings because JavaScript strings are immutable.", "Template literals use backticks and ${...} placeholders to combine expressions with text. They are often clearer than joining many pieces with the + operator."],
+        code: "const topic = \"JavaScript\";\nconst minutes = 15;\nconst message = `Study ${topic} for ${minutes} minutes.`;\nconsole.log(message.toUpperCase());",
+        practice: "Build a message from a learner's name, topic, and minutes studied using a template literal.",
+        reference: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String",
+        referenceTitle: "String"
+      },
+      {
+        title: "Maps, sets, and useful collections",
+        description: "Choose Map or Set when their key and uniqueness behavior fits the problem.",
+        content: ["A Map stores key-value pairs and accepts values of any type as keys. A Set stores unique values and is useful for removing or checking duplicates.", "Use an array when order and indexed access are important. Choose the collection whose behavior most closely matches the data you need to represent."],
+        code: "const visits = new Map();\nvisits.set(\"arrays\", 2);\nvisits.set(\"functions\", 1);\nconst uniqueTopics = new Set([\"arrays\", \"functions\", \"arrays\"]);\nconsole.log(visits.get(\"arrays\"), uniqueTopics.size);",
+        practice: "Use a Set to remove duplicate names from an array, then print the unique names.",
+        reference: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map",
+        referenceTitle: "Map"
+      },
+      {
+        title: "Find and update elements in the DOM",
+        description: "Select page elements and change their text or attributes with JavaScript.",
+        content: ["The Document Object Model represents an HTML page as a tree of nodes. Browser APIs such as querySelector let a script find an element using a CSS selector.", "Check that a query found an element before using it. Update text with textContent when inserting plain text; it avoids interpreting the value as HTML."],
+        code: "const heading = document.querySelector(\"#page-title\");\nif (heading) {\n  heading.textContent = \"Welcome to JavaScript\";\n}",
+        practice: "Add an element with an id in an HTML page, select it, and change its text from a script.",
+        reference: "https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model",
+        referenceTitle: "Document Object Model"
+      },
+      {
+        title: "Respond to events",
+        description: "Run code in response to clicks, keyboard input, and other browser events.",
+        content: ["An event reports that something happened, such as a button click. addEventListener registers a callback that runs when the chosen event occurs.", "Keep event handlers focused and update the page based on the event's data. Avoid assigning the same element's event handler repeatedly when a listener can be registered once."],
+        code: "const button = document.querySelector(\"#start-button\");\nbutton?.addEventListener(\"click\", () => {\n  console.log(\"Study session started\");\n});",
+        practice: "Add a click handler that increases a visible counter each time a button is pressed.",
+        reference: "https://developer.mozilla.org/en-US/docs/Web/API/Event",
+        referenceTitle: "Event"
+      },
+      {
+        title: "Read and validate form input",
+        description: "Handle form submissions and give users useful feedback.",
+        content: ["Forms provide a structured way to collect input. Listen for the submit event and call preventDefault when JavaScript should process the data without a page reload.", "Validate input before using it, and show a clear message when the value is missing or invalid. Client-side checks improve usability but do not replace server-side validation in a real service."],
+        code: "const form = document.querySelector(\"#study-form\");\nform?.addEventListener(\"submit\", (event) => {\n  event.preventDefault();\n  const data = new FormData(form);\n  console.log(data.get(\"topic\"));\n});",
+        practice: "Create a form with a topic field and show a message when the submitted value is empty.",
+        reference: "https://developer.mozilla.org/en-US/docs/Web/API/HTMLFormElement",
+        referenceTitle: "HTMLFormElement"
+      },
+      {
+        title: "Work with JSON",
+        description: "Convert JavaScript data to JSON text and parse JSON back into values.",
+        content: ["JSON is a text format for exchanging structured data. JSON.stringify converts supported JavaScript values to text, while JSON.parse reads valid JSON text and returns a JavaScript value.", "Parsing can fail when the input is malformed. Catch SyntaxError when the application can recover and report a useful message."],
+        code: "const lesson = { title: \"Objects\", complete: true };\nconst savedText = JSON.stringify(lesson);\nconst restoredLesson = JSON.parse(savedText);\nconsole.log(restoredLesson.title);",
+        practice: "Serialize a small list of study topics and parse it back into an array.",
+        reference: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON",
+        referenceTitle: "JSON"
+      },
+      {
+        title: "Promises and asynchronous work",
+        description: "Handle values that become available after an operation finishes.",
+        content: ["A Promise represents the eventual result of an asynchronous operation. It can be pending, fulfilled with a value, or rejected with a reason.", "Use then for a success path and catch for failures, or use async and await to write promise-based code in a sequential style. Always decide how a rejected operation should be handled."],
+        code: "const wait = (milliseconds) =>\n  new Promise((resolve) => setTimeout(resolve, milliseconds));\n\nwait(300).then(() => console.log(\"Done waiting\"));",
+        practice: "Make a promise that resolves with a message after a short delay, then display the result.",
+        reference: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_promises",
+        referenceTitle: "Using promises"
+      },
+      {
+        title: "Use async and await with fetch",
+        description: "Request data asynchronously and handle network or response errors.",
+        content: ["An async function always returns a Promise. Inside it, await pauses that function until a promise settles, while other JavaScript work can continue.", "fetch resolves to a Response even for HTTP error statuses, so check response.ok before reading the body. Network failures and invalid JSON should also have a deliberate error path."],
+        code: "async function loadJson(url) {\n  const response = await fetch(url);\n  if (!response.ok) {\n    throw new Error(`Request failed: ${response.status}`);\n  }\n  return response.json();\n}",
+        practice: "Call loadJson with a public JSON endpoint and display the returned data or an error message.",
+        reference: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/async_function",
+        referenceTitle: "async function"
+      },
+      {
+        title: "Split code into modules",
+        description: "Export and import values to keep larger programs organized.",
+        content: ["JavaScript modules let files export values for other files to use. Named exports and imports make dependencies visible; a default export is available when a module has one primary value.", "In browsers, load an entry file with type=\"module\". Modules run in strict mode and their imports are resolved as URLs relative to the importing module."],
+        code: "// progress.js\nexport function percent(done, total) {\n  return total === 0 ? 0 : Math.round((done / total) * 100);\n}\n\n// app.js\nimport { percent } from \"./progress.js\";\nconsole.log(percent(3, 5));",
+        practice: "Move a helper function into its own module and import it from an entry script.",
+        reference: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules",
+        referenceTitle: "JavaScript modules"
+      },
+      {
+        title: "Build a small browser project",
+        description: "Combine data, functions, and DOM events in a tiny study tracker.",
+        content: ["A small study tracker can store topics in an array of objects, add a topic from a form, and update a completion count when a button is clicked.", "Keep data transformations separate from DOM updates so each function has one clear responsibility. Test empty input, repeated actions, and a page reload before considering the interaction complete."],
+        code: "const topics = [{ name: \"Functions\", complete: false }];\n\nfunction markComplete(topic) {\n  topic.complete = true;\n  return topics.filter((item) => item.complete).length;\n}\n\nconsole.log(markComplete(topics[0]));",
+        practice: "Build a checklist that adds topics, marks them complete, and displays the completed total.",
+        reference: "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting",
+        referenceTitle: "JavaScript scripting lessons"
+      }
+    ]
+  },
   "c++": {
     name: "C++", badge: "C+", className: "cpp-icon", level: "Intermediate", duration: "19 lessons",
     description: "Start with an MSVC console program, then learn modern C++ fundamentals, the standard library, and how to build a small project.",
@@ -912,6 +1080,156 @@ const courses = {
         practice: "Extend the tracker to add tasks, mark one complete, reject an unknown task, and test the core operations.",
         reference: "https://doc.rust-lang.org/book/ch02-00-guessing-game-tutorial.html",
         referenceTitle: "Programming a guessing game"
+      }
+    ]
+  },
+  chinese: {
+    name: "Chinese", badge: "中", className: "chinese-icon", level: "Beginner", duration: "16 lessons",
+    description: "Start learning Mandarin with simplified characters, pinyin, tones, useful sentence patterns, and everyday conversation.",
+    lessons: [
+      {
+        title: "Pinyin and the four tones",
+        description: "Read Mandarin pronunciation with pinyin and hear how tone changes a syllable's meaning.",
+        content: ["Hanyu Pinyin writes Mandarin sounds with the Roman alphabet and tone marks. Mandarin has four main tones plus a neutral tone; the pitch contour is part of the word, not decoration.", "Practice each syllable slowly before combining it with others. The same consonant and vowel can represent different words when the tone changes."],
+        code: "mā 妈 — mother\nmá 麻 — hemp\nmǎ 马 — horse\nmà 骂 — scold",
+        practice: "Say the four syllables aloud in order, then repeat them in reverse without dropping the tone.",
+        reference: "https://resources.allsetlearning.com/chinese/pronunciation/Pinyin_chart",
+        referenceTitle: "Pinyin chart"
+      },
+      {
+        title: "First greetings",
+        description: "Use a few common phrases to greet someone and say goodbye.",
+        content: ["你好 (nǐ hǎo) is a common greeting. 谢谢 (xièxie) means thank you, and 不客气 (bú kèqi) is a natural reply meaning you're welcome.", "再见 (zàijiàn) is a common way to say goodbye. Keep the tones in the pinyin as a pronunciation guide while you learn the characters."],
+        code: "你好！ Nǐ hǎo! — Hello!\n谢谢。 Xièxie. — Thank you.\n不客气。 Bú kèqi. — You're welcome.\n再见！ Zàijiàn! — Goodbye!",
+        practice: "Read each phrase aloud and make a short greeting-and-goodbye exchange.",
+        reference: "https://resources.allsetlearning.com/chinese/grammar/Main_Page",
+        referenceTitle: "Chinese Grammar Wiki"
+      },
+      {
+        title: "Pronouns and people",
+        description: "Learn basic personal pronouns and make simple statements about people.",
+        content: ["我 (wǒ) means I or me, and 你 (nǐ) means you. 他 (tā) and 她 (tā) sound the same but are written with different characters for he and she.", "我们 (wǒmen) means we or us. In everyday conversation, Chinese often leaves out a pronoun when the context already makes the subject clear."],
+        code: "我 wǒ — I, me\n你 nǐ — you\n他 tā — he\n她 tā — she\n我们 wǒmen — we, us",
+        practice: "Introduce yourself with 我 and address a listener with 你 in two short sentences.",
+        reference: "https://resources.allsetlearning.com/chinese/grammar/Main_Page",
+        referenceTitle: "Chinese Grammar Wiki"
+      },
+      {
+        title: "Build a basic sentence",
+        description: "Use a simple subject-verb-object order and the verb 是 (shì).",
+        content: ["A common basic Chinese sentence follows subject, verb, then object, similar to English. 是 (shì) links a subject to a noun or identity, such as a role or nationality.", "Chinese does not change verbs for person or number. Time and context help show when something happens."],
+        code: "我是学生。\nWǒ shì xuésheng.\nI am a student.\n\n她是老师。\nTā shì lǎoshī.\nShe is a teacher.",
+        practice: "Replace 学生 (student) with a role that describes you and say the sentence aloud.",
+        reference: "https://resources.allsetlearning.com/chinese/grammar/Main_Page",
+        referenceTitle: "Chinese Grammar Wiki"
+      },
+      {
+        title: "Ask yes-or-no questions with 吗",
+        description: "Turn a statement into a simple yes-or-no question.",
+        content: ["Place 吗 (ma) at the end of a statement to ask a yes-or-no question. The word order stays the same, and the question mark shows the sentence's intonation in writing.", "Answer with 是 (shì) or 不是 (bú shì) when the question uses 是. In natural conversation, a short repeated verb can also answer a question."],
+        code: "你是学生吗？\nNǐ shì xuésheng ma?\nAre you a student?\n\n是，我是。\nShì, wǒ shì.\nYes, I am.",
+        practice: "Change the statement 你是老师 into a question with 吗, then answer both yes and no.",
+        reference: "https://resources.allsetlearning.com/chinese/grammar/Main_Page",
+        referenceTitle: "Chinese Grammar Wiki"
+      },
+      {
+        title: "Say no with 不 and 没",
+        description: "Use 不 and 没 to negate different kinds of statements.",
+        content: ["不 (bù) commonly negates habits, preferences, and present or future statements. Before a fourth-tone syllable, 不 is usually pronounced bú, as in 不是 (bú shì).", "没 (méi) commonly negates 有 (yǒu, to have) and actions that have not happened. Learn the phrase in context because the choice of negation depends on meaning."],
+        code: "我不是老师。\nWǒ bú shì lǎoshī.\nI am not a teacher.\n\n我没有书。\nWǒ méiyǒu shū.\nI don't have a book.",
+        practice: "Make one sentence with 不 about something you do not like and one with 没有 about something you do not have.",
+        reference: "https://resources.allsetlearning.com/chinese/grammar/Main_Page",
+        referenceTitle: "Chinese Grammar Wiki"
+      },
+      {
+        title: "Count from one to ten",
+        description: "Learn the first Mandarin numbers and combine them to count higher.",
+        content: ["Mandarin numbers from one through ten are useful for counting, prices, dates, and phone numbers. Pay special attention to the tones of 四 (sì) and 十 (shí).", "Numbers combine predictably: 十一 is eleven, 二十 is twenty, and 二十三 is twenty-three. For two items before a measure word, 两 (liǎng) is often used instead of 二 (èr)."],
+        code: "一 yī — 1     六 liù — 6\n二 èr — 2     七 qī — 7\n三 sān — 3     八 bā — 8\n四 sì — 4     九 jiǔ — 9\n五 wǔ — 5     十 shí — 10",
+        practice: "Count from one to ten forward and backward, then say 11, 20, and 23.",
+        reference: "https://resources.allsetlearning.com/chinese/grammar/Main_Page",
+        referenceTitle: "Chinese Grammar Wiki"
+      },
+      {
+        title: "Use measure words",
+        description: "Place a measure word between a number and a noun.",
+        content: ["A number usually does not go directly before a noun in Mandarin. A measure word comes between them; 个 (gè) is a common general measure word.", "Many nouns use a more specific measure word. For example, 本 (běn) is commonly used for bound books, as in 两本书 (liǎng běn shū), two books."],
+        code: "一个人\nyí ge rén\none person\n\n两本书\nliǎng běn shū\ntwo books",
+        practice: "Say 'three people' with 个 and 'two books' with 本.",
+        reference: "https://resources.allsetlearning.com/chinese/grammar/Main_Page",
+        referenceTitle: "Chinese Grammar Wiki"
+      },
+      {
+        title: "Show possession with 的",
+        description: "Use 的 (de) to connect a person or pronoun to something they have.",
+        content: ["的 (de) often connects a possessor to a noun, similar to 'my' or an apostrophe-s in English. 我的书 (wǒ de shū) means my book.", "With close family relationships, 的 is often omitted in everyday speech, so both 我的妈妈 and 我妈妈 can be understood as my mother."],
+        code: "我的名字\nwǒ de míngzi\nmy name\n\n这是我的书。\nZhè shì wǒ de shū.\nThis is my book.",
+        practice: "Use 的 to say 'my friend' and 'your name'.",
+        reference: "https://resources.allsetlearning.com/chinese/grammar/Main_Page",
+        referenceTitle: "Chinese Grammar Wiki"
+      },
+      {
+        title: "Ask questions with question words",
+        description: "Use 什么, 谁, and 哪儿 to ask for specific information.",
+        content: ["Question words usually stay where the answer would appear in the sentence. 什么 (shénme) means what, 谁 (shéi) means who, and 哪儿 (nǎr) means where.", "Unlike English, Mandarin usually does not move a question word to the start of the sentence. Listen for the word and use context to understand what information is being requested."],
+        code: "你叫什么名字？\nNǐ jiào shénme míngzi?\nWhat is your name?\n\n你去哪儿？\nNǐ qù nǎr?\nWhere are you going?",
+        practice: "Ask what someone's name is and where they are going using the question words.",
+        reference: "https://resources.allsetlearning.com/chinese/grammar/Main_Page",
+        referenceTitle: "Chinese Grammar Wiki"
+      },
+      {
+        title: "Talk about dates and time",
+        description: "Use common words for today, weekdays, and clock time.",
+        content: ["今天 (jīntiān) means today, 明天 (míngtiān) means tomorrow, and 星期 (xīngqī) is used with a number for the days of the week.", "Chinese commonly states larger time units before smaller ones: year, month, day, then hour and minute. Context and time words help place an event."],
+        code: "今天星期二。\nJīntiān xīngqī'èr.\nToday is Tuesday.\n\n现在三点。\nXiànzài sān diǎn.\nIt is three o'clock.",
+        practice: "Say what day it is today and choose a time for a study session.",
+        reference: "https://resources.allsetlearning.com/chinese/grammar/Main_Page",
+        referenceTitle: "Chinese Grammar Wiki"
+      },
+      {
+        title: "Describe likes and actions",
+        description: "Use common verbs and 喜欢 (xǐhuan) to talk about preferences.",
+        content: ["Mandarin verbs do not change form for different subjects. 喜欢 (xǐhuan) means to like; it can be followed by a noun or an action.", "The verb phrase often comes after the subject. Add 不 before 喜欢 to say that you do not like something."],
+        code: "我喜欢喝茶。\nWǒ xǐhuan hē chá.\nI like drinking tea.\n\n你喜欢什么？\nNǐ xǐhuan shénme?\nWhat do you like?",
+        practice: "Say one thing you like and ask another person what they like.",
+        reference: "https://resources.allsetlearning.com/chinese/grammar/Main_Page",
+        referenceTitle: "Chinese Grammar Wiki"
+      },
+      {
+        title: "Say where something is",
+        description: "Use 在 (zài) to describe a location and simple positions.",
+        content: ["在 (zài) can mean to be at or in a place. A common pattern is subject, 在, then the location.", "Position words such as 上 (shàng, on/above) and 里 (lǐ, inside) can describe where an object is. Use 这 (zhè, this) and 那 (nà, that) to point out things."],
+        code: "我在学校。\nWǒ zài xuéxiào.\nI am at school.\n\n书在桌子上。\nShū zài zhuōzi shàng.\nThe book is on the table.",
+        practice: "Describe where a book is, then say where you are studying.",
+        reference: "https://resources.allsetlearning.com/chinese/grammar/Main_Page",
+        referenceTitle: "Chinese Grammar Wiki"
+      },
+      {
+        title: "Make a polite request",
+        description: "Use 请 and simple request phrases in a café or shop.",
+        content: ["请 (qǐng) can mean please and often makes a request more polite. 要 (yào) can mean want or would like when ordering.", "A measure word helps make the requested item clear. 请给我 (qǐng gěi wǒ) means please give me; add the item and quantity after it."],
+        code: "请给我一杯水。\nQǐng gěi wǒ yì bēi shuǐ.\nPlease give me a glass of water.\n\n我要一杯茶。\nWǒ yào yì bēi chá.\nI'd like a cup of tea.",
+        practice: "Order one cup of tea politely and say thank you after receiving it.",
+        reference: "https://resources.allsetlearning.com/chinese/grammar/Main_Page",
+        referenceTitle: "Chinese Grammar Wiki"
+      },
+      {
+        title: "Connect ideas with 也 and 和",
+        description: "Add information with 也 (also) and connect nouns with 和 (and).",
+        content: ["也 (yě) means also or too and usually appears before the verb or adjective it describes. 和 (hé) connects nouns, such as two people or two things.", "Use these words to extend a simple sentence without changing its basic word order."],
+        code: "我也喜欢咖啡。\nWǒ yě xǐhuan kāfēi.\nI also like coffee.\n\n我和朋友学习中文。\nWǒ hé péngyou xuéxí Zhōngwén.\nMy friend and I study Chinese.",
+        practice: "Say that you also like a food, then connect two nouns with 和.",
+        reference: "https://resources.allsetlearning.com/chinese/grammar/Main_Page",
+        referenceTitle: "Chinese Grammar Wiki"
+      },
+      {
+        title: "Introduce yourself in Mandarin",
+        description: "Combine greetings, names, origin, and interests in a short introduction.",
+        content: ["A short introduction can combine 你好, 我叫 (wǒ jiào, my name is), and 我来自 (wǒ láizì, I come from). Speak slowly and leave a brief pause between ideas.", "Use the pinyin to practice pronunciation, then try reading the same introduction from characters. Repeating a few useful sentences is more effective than memorizing many phrases at once."],
+        code: "你好！我叫安娜。我来自加拿大。我喜欢学习中文。\nNǐ hǎo! Wǒ jiào Ānnà. Wǒ láizì Jiānádà. Wǒ xǐhuan xuéxí Zhōngwén.\nHello! My name is Anna. I'm from Canada. I like studying Chinese.",
+        practice: "Write and say a three-sentence introduction with your name, where you are from, and one interest.",
+        reference: "https://resources.allsetlearning.com/chinese/grammar/Main_Page",
+        referenceTitle: "Chinese Grammar Wiki"
       }
     ]
   }
