@@ -207,6 +207,10 @@ body.dark-theme .topics-copy > p:not(.eyebrow), body.dark-theme .language-card >
 .lesson-content h2 { margin-bottom: 10px; font: 700 18px "Manrope", sans-serif; }
 .lesson-content p { color: #737e74; font-size: 12px; line-height: 1.8; }
 .lesson-code { margin: 15px 0; padding: 15px; border-radius: 8px; color: #e2edda; background: #25362b; font: 11px/1.8 "DM Mono", monospace; white-space: pre-wrap; }
+.lesson-practice { margin-top: 16px; padding: 13px 15px; border-left: 2px solid #c9d9a8; border-radius: 4px; background: #f6f8f1; }
+.lesson-practice h3 { margin: 0 0 4px; font: 700 11px "Manrope", sans-serif; }
+.lesson-practice p { margin: 0; }
+.lesson-reference { display: inline-block; margin: 15px 0; }
 .lesson-complete { border: 0; cursor: pointer; }
 .detail-sidebar { align-self: start; padding: 19px; border: 1px solid #e6e9e1; border-radius: 10px; background: #fff; }
 .detail-sidebar h3 { margin: 0 0 14px; font: 700 12px "Manrope", sans-serif; }
@@ -229,12 +233,16 @@ body.dark-theme .detail-hero p, body.dark-theme .detail-meta { color: #bdc9b9; }
 body.dark-theme .lesson-item, body.dark-theme .lesson-content, body.dark-theme .detail-sidebar, body.dark-theme .concept-card { color: var(--ink); background: #26332b; border-color: #3a493d; }
 body.dark-theme .lesson-item:hover { background: #303e34; }
 body.dark-theme .lesson-info small, body.dark-theme .lesson-content p, body.dark-theme .detail-sidebar p, body.dark-theme .topic-page-heading p, body.dark-theme .concept-card p { color: #a6b0a5; }
+body.dark-theme .lesson-practice { background: #303e34; }
 
 @media (max-width: 1120px) {
   :root { --sidebar: 220px; }
   .language-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .language-card:nth-child(n+4) { display: none; }
   .language-card:nth-child(n+4):not([hidden]) { display: block; }
+}
+@media (max-width: 1050px) {
+  .detail-layout { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 800px) {
   :root { --sidebar: 0px; }
