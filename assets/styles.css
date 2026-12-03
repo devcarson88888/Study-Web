@@ -66,6 +66,7 @@ button { color: inherit; }
 .crumb-slash { color: #c1c6be; }
 .breadcrumb strong { color: #374139; font-weight: 600; }
 .topbar-actions { display: flex; align-items: center; gap: 15px; }
+.locale-toggle { padding: 7px 11px; border: 1px solid var(--line); border-radius: 999px; background: white; color: var(--ink); font: inherit; font-size: 12px; font-weight: 600; cursor: pointer; }
 .today-label { color: #858c83; font-size: 11px; }
 .icon-button, .mobile-menu { display: grid; place-items: center; width: 32px; height: 32px; border: 1px solid var(--line); border-radius: 50%; background: white; cursor: pointer; }
 .icon-button { font-size: 16px; }
@@ -170,7 +171,7 @@ h1 span { color: #70836f; }
 .footer i { padding-left: 4px; color: #d18a60; font-style: normal; }
 
 body.dark-theme { color-scheme: dark; --paper: #1d2721; --surface: #26332b; --ink: #e8eee7; --muted: #a4afa4; --line: #354239; --green: #263b2f; }
-body.dark-theme .sidebar, body.dark-theme .language-card, body.dark-theme .topics-card, body.dark-theme .search-box, body.dark-theme .icon-button { color: var(--ink); background: #26332b; border-color: #354239; }
+body.dark-theme .sidebar, body.dark-theme .language-card, body.dark-theme .topics-card, body.dark-theme .search-box, body.dark-theme .icon-button, body.dark-theme .locale-toggle { color: var(--ink); background: #26332b; border-color: #354239; }
 body.dark-theme .topbar { background: rgba(29,39,33,.93); border-color: #354239; }
 body.dark-theme .nav-link:hover, body.dark-theme .nav-link.active { color: #e5efdc; background: #34443a; }
 body.dark-theme .streak-card, body.dark-theme .quote-card { background: #29372d; border-color: #3a493d; }

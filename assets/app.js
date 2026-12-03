@@ -1086,6 +1086,138 @@ const courses = {
 
 };
 
+const pythonChinese = {
+  description: "从交互式解释器开始，逐步学习 Python 核心概念、数据结构、文件、类和软件包。",
+  lessons: [
+    {
+      title: "解释器与第一条命令",
+      description: "在 Python 交互式环境中运行代码，再把指令保存到脚本中。",
+      content: ["Python 交互式环境就像一次对话：在 >>> 提示符后输入表达式，解释器会立即计算结果。你可以用它快速尝试想法或检查运算行为。", "如果想保存程序，可以把语句写入 .py 文件，再用 Python 运行。交互式环境和脚本都可以运行相同的表达式。"],
+      practice: "在提示符中计算 3 小时有多少分钟，然后在脚本中保存一条 print 语句。"
+    },
+    {
+      title: "数字与计算",
+      description: "认识整数、浮点数以及 Python 的算术运算符。",
+      content: ["整数表示完整的数，浮点数表示带小数的数。算术运算遵循常见的优先级规则：乘法先于加法，括号可以明确运算顺序。", "除了普通除法，// 可以得到整除结果，% 可以得到余数，** 可以计算乘方。"],
+      practice: "使用 // 和 %，计算 29 可以分成多少组 4，以及还剩多少。"
+    },
+    {
+      title: "文本与字符串",
+      description: "创建和组合文本，并把数值格式化为易读的消息。",
+      content: ["文本以字符串形式保存。Python 支持单引号和双引号；如果一种引号能让字符串内容更清晰，就可以在字符串中使用另一种引号。反斜杠可以表示换行等特殊字符。", "格式化字符串（f-string）可以把表达式放在花括号中，适合在消息里插入会变化的值。"],
+      practice: "创建一个表示城市的变量，并打印包含城市名称和字符数量的句子。"
+    },
+    {
+      title: "列表与序列",
+      description: "按顺序保存多个值，并通过索引或切片选取元素。",
+      content: ["列表会按顺序保存元素，并且可以增长或修改。索引从 0 开始，因此 items[-1] 表示最后一个元素。像 items[1:3] 这样的切片可以选取一段元素，同时保留原列表。", "列表是可变对象；append 等方法会直接向现有列表添加元素。如果需要独立的列表，请先复制。"],
+      practice: "创建一个包含三种喜欢食物的列表，打印第二种食物，再添加另一种食物。"
+    },
+    {
+      title: "名称、值与第一个程序",
+      description: "为值取一个有意义的名称，并组合语句写成清晰的脚本。",
+      content: ["赋值会让名称指向一个值，并不会声明固定类型。一个名称现在可以指向整数，以后也可以指向其他值；不过保持名称用途一致，会让程序更容易理解。", "Python 使用缩进表示语句之间的归属关系。请保持缩进一致，并尽量使用能说明值含义的名称。"],
+      practice: "编写一个包含两个命名值的小脚本，并打印一句同时使用这两个值的话。"
+    },
+    {
+      title: "使用 if 和 match 做判断",
+      description: "根据条件或匹配的值来决定运行哪些语句。",
+      content: ["if 语句只会在条件为真时运行代码块。可以用 elif 检查其他条件，再用 else 处理剩余情况。==、< 和 >= 等比较运算会产生布尔值。", "如果一个值有多个已知情况，可以用 match 清楚地列出不同分支。case 会按顺序检查，_ 可以处理之前没有匹配到的情况。"],
+      practice: "添加一个条件：分数低于 50 时，将结果标记为“请再试一次”。"
+    },
+    {
+      title: "for 循环、range 与循环控制",
+      description: "遍历序列来重复操作，使用 range 计数，并提前结束或跳过循环。",
+      content: ["for 循环会依次取得可迭代对象中的值，不一定需要数字计数器。range(stop) 会生成小于 stop 的整数，不包含 stop 本身。", "break 可以提前结束循环，continue 可以跳过当前这次循环并进入下一次。如果需要同时取得位置和值，可以使用 enumerate()。"],
+      practice: "打印 1 到 10 的数字，但跳过 3 的倍数。"
+    },
+    {
+      title: "定义函数",
+      description: "为可重复使用的行为命名，并设置输入参数和返回值。",
+      content: ["使用 def 和冒号定义函数，缩进的函数体会在函数被调用时运行。参数接收输入值，return 会把结果交还给调用者。", "没有显式返回值的函数会返回 None。名称清晰、规模适中的函数更容易测试，也更容易组合使用。"],
+      practice: "编写一个函数，把摄氏温度转换为华氏温度并返回结果。"
+    },
+    {
+      title: "函数参数",
+      description: "使用位置参数、关键字参数和默认参数调用函数。",
+      content: ["调用函数时，可以按位置传入参数，也可以写出参数名称。默认值让参数变成可选项；必需参数必须放在带默认值的参数之前。", "不要把列表等可变对象用作默认参数：这个对象只创建一次，并会在多次调用间重复使用。如果每次调用都需要新集合，可以把 None 作为默认值。"],
+      practice: "为 greet 函数添加一个可选的标点符号参数，并在返回的字符串中使用它。"
+    },
+    {
+      title: "元组与集合",
+      description: "用元组表示固定的一组值，用集合保存不重复的值。",
+      content: ["元组会把多个值组合成有序序列，通常作为固定数据使用。元组解包可以在一条语句中把元素分别赋给多个名称。", "集合只包含互不重复且可哈希的值，适合去重或检查成员资格。集合还支持并集、交集等操作。"],
+      practice: "把包含重复名称的列表转换成集合，然后检查某个名称是否存在。"
+    },
+    {
+      title: "字典",
+      description: "把唯一的键关联到对应的值，并通过名称查找信息。",
+      content: ["字典把键映射到值。键必须唯一且不可变，值可以是任意类型的对象。如果键不存在时应该报错，可以使用方括号；如果需要备用值，可以使用 get()。", "默认情况下，遍历字典会依次访问它的键。items() 方法可以同时取得每个键和值。"],
+      practice: "创建一个包含书名和作者的字典，再用这两个值打印一句话。"
+    },
+    {
+      title: "推导式与实用迭代",
+      description: "简洁地创建集合，并使用 enumerate 和 zip 遍历数据。",
+      content: ["列表推导式可以从可迭代对象创建新列表，也可以使用 if 条件筛选元素。转换逻辑简短时很清晰；操作复杂时，普通循环更易读。", "enumerate() 会把位置和值配对，zip() 会同时遍历多个可迭代对象。这些内置函数可以减少手动管理索引的工作。"],
+      practice: "使用推导式创建一个包含 0 到 20 之间所有偶数的列表。"
+    },
+    {
+      title: "模块与导入",
+      description: "把程序拆分为模块，并使用 Python 标准库。",
+      content: ["模块是一个 Python 文件，其中定义的内容可以在其他地方使用。import module 会把名称保留在模块中；from module import name 则会把指定名称导入当前作用域。", "如果一个文件既可以被导入，也可以直接运行，可以把启动代码放在 if __name__ == \"__main__\" 判断中。这样导入模块时就不会意外启动程序。"],
+      practice: "导入 random 模块，并从一个简短列表中随机选择一项。"
+    },
+    {
+      title: "输入与格式化输出",
+      description: "读取用户输入，并清晰地格式化结果。",
+      content: ["input() 会显示提示并以文本形式返回用户输入。需要数字时请显式转换，并选择合适的方式处理无效输入。", "f-string 不仅可以插入值，也可以格式化数字。例如 :.2f 会让浮点数显示小数点后两位。"],
+      practice: "把一个测量值格式化为小数点后一位，并在输出中注明单位。"
+    },
+    {
+      title: "文件与 JSON",
+      description: "安全地读写文件，并使用 JSON 交换结构化数据。",
+      content: ["with 语句会管理文件的使用生命周期，即使发生错误也会关闭文件。处理文本文件时，请明确指定编码，并选择正确的读写模式。", "json 模块可以把字典和列表等常见 Python 数据转换为 JSON 文本，也可以把 JSON 文本解析回 Python 值。"],
+      practice: "把一个小字典保存到 JSON 文件，再读取文件并打印其中一个值。"
+    },
+    {
+      title: "错误与异常",
+      description: "识别错误、处理预期中的失败，并抛出有用的异常。",
+      content: ["语法错误会阻止 Python 开始执行语句；异常则会在程序运行过程中发生。回溯信息会显示异常发生的位置，帮助你找到失败的操作。", "只对你知道如何处理的错误使用 try 和 except，并让受保护的代码块尽量小。没有异常时会运行 else；清理操作可以放在 finally 中。"],
+      practice: "把用户输入的字符串转换为整数；如果它不是数字，请给出清晰有用的提示。"
+    },
+    {
+      title: "类与对象",
+      description: "使用自定义类型来组织相关状态和行为。",
+      content: ["类定义了一种对象。创建类会得到一个实例；方法是附属于类的函数。按照惯例，第一个方法参数名为 self，代表当前正在使用的实例。", "使用 __init__ 设置实例属性。只有当类能让概念更清楚时才使用它，不要只是为了把几个无关函数包在一起而创建类。"],
+      practice: "为 Counter 添加一个 reset 方法，把计数值重新设为 0。"
+    },
+    {
+      title: "迭代器与生成器",
+      description: "逐个处理值，而不是预先生成所有结果。",
+      content: ["可迭代对象可以提供迭代器，for 循环会从迭代器逐个请求值，直到没有更多值为止。因此，同一种循环可以用于列表、文件和许多其他对象。", "生成器函数使用 yield 逐步产生值。如果序列很大，或值本来就适合逐个计算，生成器会很有用。"],
+      practice: "编写一个生成器，依次产生某个数字的前五个倍数。"
+    },
+    {
+      title: "标准库概览",
+      description: "使用处理路径、日期、随机选择等任务的实用模块。",
+      content: ["Python 自带许多常用模块，因此不必从头实现每一种工具。pathlib 用于处理文件系统路径，datetime 用于表示日期和时间，random 用于生成伪随机选择。", "编写自己的实现之前，先查看模块的文档。标准库教程只是引导你了解部分内容，并不是完整目录。"],
+      practice: "使用 pathlib 创建一个路径，指向名为 study 的文件夹中的 notes.txt。"
+    },
+    {
+      title: "虚拟环境与软件包",
+      description: "隔离项目依赖，并使用 pip 安装软件包。",
+      content: ["虚拟环境可以把项目安装的软件包与其他项目及系统 Python 分开。为项目创建虚拟环境，在命令行中激活它，并在该环境中工作。", "pip 可以从 Python Package Index 安装软件包。请记录项目所需的依赖，让其他开发者也能重建相同的环境。"],
+      practice: "为一个小项目创建虚拟环境，并安装一个你想尝试的软件包。"
+    },
+    {
+      title: "综合练习",
+      description: "使用函数、集合和文件，规划一个小型命令行程序。",
+      content: ["第一个项目可以很小：收集几条记录，用列表或字典整理，再保存到文件中。把输入、处理和输出分成不同函数，让每个部分各司其职。", "先完成最简单的可用版本，再逐步改进。明确主要流程后，再增加验证和错误处理；想继续深入时，可以阅读 Python 官方教程。"],
+      practice: "制作一个简单的学习时长记录器，保存每次学习的分钟数并计算总时长。"
+    }
+  ]
+};
+
 const concepts = [
   ["01", "Variables", "Give information a name so you can reuse and update it as your program runs.", "Getting started"],
   ["02", "Data types", "Describe what kind of value you're working with: text, numbers, truth, and more.", "Getting started"],
@@ -1184,51 +1316,121 @@ function renderLanguage() {
   const key = document.body.dataset.language;
   const course = courses[key];
   if (!course) return;
-  document.title = `${course.name} — Study`;
+  const savedLocale = localStorage.getItem("study-locale");
+  const isChinese = key === "python"
+    && (savedLocale ? savedLocale === "zh-CN" : navigator.language.toLowerCase().startsWith("zh"));
+  const copy = isChinese
+    ? {
+        back: "所有课程",
+        path: "你的学习路径",
+        fundamentals: "基础知识",
+        level: "初学者",
+        pace: "按自己的节奏学习",
+        lessons: "课程目录",
+        completed: "节已完成",
+        progress: "学习进度",
+        courseCompleted: "课程完成度",
+        start: "从第一课开始，每一步都算数。",
+        lesson: "第",
+        tryIt: "练习一下",
+        reference: "参考资料：",
+        markDone: "标记为已完成",
+        markNotDone: "标记为未完成",
+        minutes: "分钟",
+        localeButton: "English",
+        localeLabel: "Switch to English"
+      }
+    : {
+        back: "All languages",
+        path: "YOUR LEARNING PATH",
+        fundamentals: "fundamentals.",
+        level: course.level,
+        pace: "Learn at your pace",
+        lessons: "Your lessons",
+        completed: "complete",
+        progress: "Your progress",
+        courseCompleted: "Course completed",
+        start: "Start with lesson one. Every small step counts.",
+        lesson: "LESSON ",
+        tryIt: "Try it",
+        reference: "Reference: ",
+        markDone: "Mark lesson complete",
+        markNotDone: "Mark as not done",
+        minutes: "min",
+        localeButton: "简体中文",
+        localeLabel: "切换到简体中文"
+      };
+  const languageToggle = document.querySelector("#language-toggle");
+  if (languageToggle && key === "python") {
+    languageToggle.textContent = copy.localeButton;
+    languageToggle.setAttribute("aria-label", copy.localeLabel);
+    languageToggle.onclick = () => {
+      localStorage.setItem("study-locale", isChinese ? "en" : "zh-CN");
+      renderLanguage();
+    };
+    document.documentElement.lang = isChinese ? "zh-CN" : "en";
+    document.querySelector(".sidebar > .sidebar-label").textContent = isChinese ? "工作区" : "Workspace";
+    document.querySelector(".language-label").textContent = isChinese ? "学习路径" : "Your languages";
+    document.querySelectorAll(".side-nav:not(.language-nav) .nav-link").forEach((link, index) => {
+      link.lastChild.textContent = isChinese
+        ? ["概览", "探索主题", "我的学习"][index]
+        : ["Overview", "Explore topics", "My learning"][index];
+    });
+    document.querySelector(".profile-link strong").textContent = isChinese ? "我的学习空间" : "My study space";
+    document.querySelector(".profile-link small").textContent = isChinese ? "按自己的节奏学习" : "Learning at my pace";
+    document.querySelector(".breadcrumb a").textContent = isChinese ? "工作区" : "Workspace";
+    document.querySelector("#theme-toggle").setAttribute("aria-label", isChinese ? "切换显示主题" : "Toggle color theme");
+  }
+  const courseDescription = isChinese ? pythonChinese.description : course.description;
+  document.title = isChinese ? `${course.name} — 学习` : `${course.name} — Study`;
   const savedProgress = readProgress()[key];
   const doneIds = new Set(Array.isArray(savedProgress) ? savedProgress : []);
   const completedCount = doneIds.size;
   const percent = Math.round(completedCount / course.lessons.length * 100);
   const lessonRows = course.lessons.map((lesson, index) => {
-    const { title, description } = getLessonDetails(lesson);
+    const baseLesson = getLessonDetails(lesson);
+    const { title, description } = isChinese ? { ...baseLesson, ...pythonChinese.lessons[index] } : baseLesson;
     return `
       <button class="lesson-item ${index === 0 ? "selected" : ""} ${doneIds.has(index) ? "completed" : ""}" type="button" data-lesson="${index}" aria-pressed="${doneIds.has(index)}">
         <span class="lesson-number">${doneIds.has(index) ? "✓" : String(index + 1).padStart(2, "0")}</span>
         <span class="lesson-info"><strong>${title}</strong><small>${description}</small></span>
-        <span class="lesson-time">${index === 0 ? "6" : "8"} min</span>
+        <span class="lesson-time">${index === 0 ? "6" : "8"} ${copy.minutes}</span>
       </button>`;
   }).join("");
   document.querySelector("#app-main").innerHTML = `
     <div class="detail-layout">
       <section class="detail-main">
-        <a class="detail-back" href="../index.html"><span>←</span> All languages</a>
+        <a class="detail-back" href="../index.html"><span>←</span> ${copy.back}</a>
         <section class="detail-hero">
           <span class="course-icon ${course.className}">${course.badge}</span>
-          <p class="eyebrow"><span class="eyebrow-line"></span>YOUR LEARNING PATH</p>
-          <h1>${course.name}<br>fundamentals.</h1>
-          <p>${course.description}</p>
-          <div class="detail-meta"><span>${course.duration}</span><span>${course.level}</span><span>Learn at your pace</span></div>
+          <p class="eyebrow"><span class="eyebrow-line"></span>${copy.path}</p>
+          <h1>${course.name}<br>${copy.fundamentals}</h1>
+          <p>${courseDescription}</p>
+          <div class="detail-meta"><span>${isChinese ? `${course.lessons.length} 节课` : course.duration}</span><span>${copy.level}</span><span>${copy.pace}</span></div>
         </section>
         <section class="lesson-list" aria-labelledby="lesson-heading">
-          <div class="lesson-list-heading"><h2 id="lesson-heading">Your lessons</h2><span>${completedCount} of ${course.lessons.length} complete</span></div>
+          <div class="lesson-list-heading"><h2 id="lesson-heading">${copy.lessons}</h2><span>${isChinese ? `${completedCount} / ${course.lessons.length} ${copy.completed}` : `${completedCount} of ${course.lessons.length} ${copy.completed}`}</span></div>
           <div id="lesson-items">${lessonRows}</div>
           <article class="lesson-content" id="lesson-content" aria-live="polite"></article>
         </section>
       </section>
       <aside class="detail-sidebar">
-        <h3>Your progress</h3>
-        <div class="detail-progress-copy"><span>Course completed</span><strong id="course-percent">${percent}%</strong></div>
+        <h3>${copy.progress}</h3>
+        <div class="detail-progress-copy"><span>${copy.courseCompleted}</span><strong id="course-percent">${percent}%</strong></div>
         <div class="progress-track"><span id="course-progress-bar" style="width:${percent}%"></span></div>
-        <p id="course-progress-note">${completedCount === 0 ? "Start with lesson one. Every small step counts." : `${completedCount} lesson${completedCount === 1 ? "" : "s"} completed. Keep your momentum going.`}</p>
+        <p id="course-progress-note">${completedCount === 0 ? copy.start : isChinese ? `已完成 ${completedCount} 节课，继续保持！` : `${completedCount} lesson${completedCount === 1 ? "" : "s"} completed. Keep your momentum going.`}</p>
       </aside>
     </div>`;
   const lessonContent = document.querySelector("#lesson-content");
   const showLesson = (index) => {
-    const { title, content, code, practice, reference, referenceTitle } = getLessonDetails(course.lessons[index]);
+    const baseLesson = getLessonDetails(course.lessons[index]);
+    const { title, content, code, practice, reference, referenceTitle } = isChinese
+      ? { ...baseLesson, ...pythonChinese.lessons[index] }
+      : baseLesson;
     const explanation = (content || []).map((paragraph) => `<p>${paragraph}</p>`).join("");
-    const practiceSection = practice ? `<div class="lesson-practice"><h3>Try it</h3><p>${practice}</p></div>` : "";
-    const referenceLink = reference ? `<a class="text-link lesson-reference" href="${reference}" target="_blank" rel="noopener noreferrer">Reference: ${referenceTitle} <span>↗</span></a>` : "";
-    lessonContent.innerHTML = `<p class="eyebrow"><span class="eyebrow-line"></span>LESSON ${String(index + 1).padStart(2, "0")}</p><h2>${title}</h2>${explanation}<pre class="lesson-code"><code></code></pre>${practiceSection}${referenceLink}<button class="button button-dark lesson-complete" id="lesson-complete" type="button">${doneIds.has(index) ? "Mark as not done" : "Mark lesson complete"} <span>→</span></button>`;
+    const practiceSection = practice ? `<div class="lesson-practice"><h3>${copy.tryIt}</h3><p>${practice}</p></div>` : "";
+    const referenceLink = reference ? `<a class="text-link lesson-reference" href="${reference}" target="_blank" rel="noopener noreferrer">${copy.reference}${referenceTitle} <span>↗</span></a>` : "";
+    lessonContent.innerHTML = `<p class="eyebrow"><span class="eyebrow-line"></span>${copy.lesson}${String(index + 1).padStart(2, "0")}${isChinese ? "课" : ""}</p><h2>${title}</h2>${explanation}<pre class="lesson-code"><code></code></pre>${practiceSection}${referenceLink}<button class="button button-dark lesson-complete" id="lesson-complete" type="button">${doneIds.has(index) ? copy.markNotDone : copy.markDone} <span>→</span></button>`;
     lessonContent.querySelector("code").textContent = code;
     lessonContent.querySelector("#lesson-complete").addEventListener("click", () => {
       if (doneIds.has(index)) doneIds.delete(index);
