@@ -18,7 +18,7 @@ The Go path follows the official Go documentation, including the language tour, 
 
 Lessons include editable examples, copy/reset controls, and a hands-on exercise. JavaScript snippets can run in an isolated browser preview; examples in other languages can be copied into a local compiler or interpreter.
 
-Language marks in `assets/language-logos/` use the Simple Icons CC0 collection; the Python image was supplied for this project. Brand names and marks remain the property of their respective owners.
+Language marks in `assets/language-logos/` use Simple Icons (CC0) and Devicon (MIT; see `assets/language-logos/DEVICON_LICENSE.txt`). The Python image was supplied for this project. Brand names and marks remain the property of their respective owners.
 
 ## Run locally
 
