@@ -1469,7 +1469,17 @@ function renderLanguage() {
         courseCompleted: "课程完成度",
         start: "从第一课开始，每一步都算数。",
         lesson: "第",
-        tryIt: "练习一下",
+        example: "示例",
+        tryIt: "自己动手试试",
+        editCode: "编辑代码示例",
+        copyCode: "复制代码",
+        codeCopied: "代码已复制。",
+        copyFailed: "无法自动复制，请选中代码并手动复制。",
+        resetCode: "重置",
+        runCode: "运行代码",
+        output: "运行结果",
+        runNotice: "编辑示例后，可以复制代码到本地编译器或解释器中运行。",
+        runWarning: "避免无限循环；此预览无法中断正在执行的同步代码。",
         reference: "参考资料：",
         markDone: "标记为已完成",
         markNotDone: "标记为未完成",
@@ -1489,7 +1499,17 @@ function renderLanguage() {
         courseCompleted: "Course completed",
         start: "Start with lesson one. Every small step counts.",
         lesson: "LESSON ",
-        tryIt: "Try it",
+        example: "Example",
+        tryIt: "Try it yourself",
+        editCode: "Edit code example",
+        copyCode: "Copy code",
+        codeCopied: "Code copied.",
+        copyFailed: "Copy was blocked. Select the code and copy it manually.",
+        resetCode: "Reset",
+        runCode: "Run code",
+        output: "Output",
+        runNotice: "Edit this example, then copy it into your local compiler or interpreter to run it.",
+        runWarning: "Avoid infinite loops; this preview cannot interrupt synchronous code.",
         reference: "Reference: ",
         markDone: "Mark lesson complete",
         markNotDone: "Mark as not done",
@@ -1578,10 +1598,73 @@ function renderLanguage() {
       ? { ...baseLesson, ...localization.lessons[index] }
       : baseLesson;
     const explanation = (content || []).map((paragraph) => `<p>${paragraph}</p>`).join("");
+    const canRunInBrowser = key === "javascript" && !/^\s*(?:import|export)\b/m.test(code);
+    const codePanel = `<section class="lesson-example" aria-label="${copy.example}">
+      <div class="lesson-example-heading"><h3>${copy.example}</h3><div class="lesson-example-actions">
+        ${canRunInBrowser ? `<button class="example-action run-example" type="button">${copy.runCode}</button>` : ""}
+        <button class="example-action copy-example" type="button">${copy.copyCode}</button>
+        <button class="example-action reset-example" type="button">${copy.resetCode}</button>
+      </div></div>
+      <textarea class="lesson-editor" aria-label="${copy.editCode}" spellcheck="false" rows="${Math.min(Math.max(code.split("\n").length, 4), 14)}"></textarea>
+      ${canRunInBrowser ? `<div class="playground-output"><h4>${copy.output}</h4><div class="playground-frame-slot"></div><p class="playground-note">${copy.runWarning}</p></div>` : `<p class="playground-note">${copy.runNotice}</p>`}
+      <p class="example-status" aria-live="polite"></p>
+    </section>`;
     const practiceSection = practice ? `<div class="lesson-practice"><h3>${copy.tryIt}</h3><p>${practice}</p></div>` : "";
     const referenceLink = reference ? `<a class="text-link lesson-reference" href="${reference}" target="_blank" rel="noopener noreferrer">${copy.reference}${referenceTitle} <span>↗</span></a>` : "";
-    lessonContent.innerHTML = `<p class="eyebrow"><span class="eyebrow-line"></span>${copy.lesson}${String(index + 1).padStart(2, "0")}${isChinese ? "课" : ""}</p><h2>${title}</h2>${explanation}<pre class="lesson-code"><code></code></pre>${practiceSection}${referenceLink}<button class="button button-dark lesson-complete" id="lesson-complete" type="button">${doneIds.has(index) ? copy.markNotDone : copy.markDone} <span>→</span></button>`;
-    lessonContent.querySelector("code").textContent = code;
+    lessonContent.innerHTML = `<p class="eyebrow"><span class="eyebrow-line"></span>${copy.lesson}${String(index + 1).padStart(2, "0")}${isChinese ? "课" : ""}</p><h2>${title}</h2>${explanation}${codePanel}${practiceSection}${referenceLink}<button class="button button-dark lesson-complete" id="lesson-complete" type="button">${doneIds.has(index) ? copy.markNotDone : copy.markDone} <span>→</span></button>`;
+    const editor = lessonContent.querySelector(".lesson-editor");
+    const status = lessonContent.querySelector(".example-status");
+    editor.value = code;
+    lessonContent.querySelector(".copy-example").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(editor.value);
+        status.textContent = copy.codeCopied;
+      } catch {
+        status.textContent = copy.copyFailed;
+      }
+    });
+    lessonContent.querySelector(".reset-example").addEventListener("click", () => {
+      editor.value = code;
+      status.textContent = "";
+      lessonContent.querySelector(".playground-frame-slot")?.replaceChildren();
+    });
+    lessonContent.querySelector(".run-example")?.addEventListener("click", () => {
+      const frame = document.createElement("iframe");
+      frame.className = "playground-frame";
+      frame.title = copy.output;
+      frame.setAttribute("sandbox", "allow-scripts");
+      const source = JSON.stringify(editor.value).replace(/</g, "\\u003c");
+      frame.srcdoc = `<!doctype html>
+        <meta charset="utf-8">
+        <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval'; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'">
+        <style>body{font:14px sans-serif;color:#26332b;margin:12px}button,input{font:inherit;margin:4px;padding:5px}pre{white-space:pre-wrap}</style>
+        <pre id="run-output">Running example…</pre>
+        <h2 id="page-title">JavaScript example</h2>
+        <button id="start-button" type="button">Start</button>
+        <form id="study-form"><input name="topic" value="JavaScript"><button type="submit">Save topic</button></form>
+        <script>
+          const output = document.getElementById("run-output");
+          const lines = [];
+          const display = (value) => typeof value === "string" ? value : String(value);
+          const capture = (...values) => {
+            lines.push(values.map(display).join(" "));
+            output.textContent = lines.join("\\n");
+          };
+          console.log = capture;
+          console.warn = capture;
+          console.error = capture;
+          try {
+            const result = eval(${source});
+            if (result && typeof result.then === "function") result.catch(capture);
+            if (lines.length === 0) output.textContent = "Code ran with no console output.";
+          } catch (error) {
+            capture(error.name + ": " + error.message);
+          }
+        </script>`;
+      const slot = lessonContent.querySelector(".playground-frame-slot");
+      slot.replaceChildren(frame);
+      status.textContent = "";
+    });
     lessonContent.querySelector("#lesson-complete").addEventListener("click", () => {
       if (doneIds.has(index)) doneIds.delete(index);
       else doneIds.add(index);

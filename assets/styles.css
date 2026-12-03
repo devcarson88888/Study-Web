@@ -208,7 +208,19 @@ body.dark-theme .topics-copy > p:not(.eyebrow), body.dark-theme .language-card >
 .lesson-content { margin-top: 20px; padding: 23px; border: 1px solid #e5e9e1; border-radius: 10px; background: #fff; }
 .lesson-content h2 { margin-bottom: 10px; font: 700 18px "Manrope", sans-serif; }
 .lesson-content p { color: #737e74; font-size: 12px; line-height: 1.8; }
-.lesson-code { margin: 15px 0; padding: 15px; border-radius: 8px; color: #e2edda; background: #25362b; font: 11px/1.8 "DM Mono", monospace; white-space: pre-wrap; }
+.lesson-example { margin: 15px 0; padding: 14px; border: 1px solid #e6e9e1; border-radius: 9px; background: #f8f9f5; }
+.lesson-example-heading { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; }
+.lesson-example-heading h3, .playground-output h4 { margin: 0; font: 700 11px "Manrope", sans-serif; }
+.lesson-example-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.example-action { padding: 6px 9px; border: 1px solid #dfe4d9; border-radius: 5px; background: #fff; color: #466348; font-size: 9px; font-weight: 700; cursor: pointer; }
+.example-action:hover { background: #edf2e8; }
+.lesson-editor { display: block; width: 100%; min-height: 100px; max-height: 330px; padding: 14px; resize: vertical; border: 1px solid #34463a; border-radius: 7px; outline: none; color: #e2edda; background: #25362b; font: 11px/1.8 "DM Mono", monospace; tab-size: 4; }
+.lesson-editor:focus { border-color: #9baa8f; box-shadow: 0 0 0 2px rgba(151, 174, 135, .18); }
+.playground-note, .example-status { margin: 8px 0 0 !important; color: #7d887d !important; font-size: 10px !important; line-height: 1.6 !important; }
+.example-status { min-height: 0; }
+.playground-output { margin-top: 12px; }
+.playground-output h4 { margin-bottom: 7px; color: #667366; }
+.playground-frame { display: block; width: 100%; min-height: 220px; border: 1px solid #e3e7df; border-radius: 6px; background: #fff; }
 .lesson-practice { margin-top: 16px; padding: 13px 15px; border-left: 2px solid #c9d9a8; border-radius: 4px; background: #f6f8f1; }
 .lesson-practice h3 { margin: 0 0 4px; font: 700 11px "Manrope", sans-serif; }
 .lesson-practice p { margin: 0; }
@@ -235,7 +247,10 @@ body.dark-theme .detail-hero p, body.dark-theme .detail-meta { color: #bdc9b9; }
 body.dark-theme .lesson-item, body.dark-theme .lesson-content, body.dark-theme .detail-sidebar, body.dark-theme .concept-card { color: var(--ink); background: #26332b; border-color: #3a493d; }
 body.dark-theme .lesson-item:hover { background: #303e34; }
 body.dark-theme .lesson-info small, body.dark-theme .lesson-content p, body.dark-theme .detail-sidebar p, body.dark-theme .topic-page-heading p, body.dark-theme .concept-card p { color: #a6b0a5; }
-body.dark-theme .lesson-practice { background: #303e34; }
+body.dark-theme .lesson-practice, body.dark-theme .lesson-example { background: #303e34; border-color: #3a493d; }
+body.dark-theme .example-action { color: #dce8d7; background: #26332b; border-color: #47574a; }
+body.dark-theme .example-action:hover { background: #34443a; }
+body.dark-theme .playground-output h4 { color: #c1ccbd; }
 
 @media (max-width: 1120px) {
   :root { --sidebar: 220px; }

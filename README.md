@@ -14,6 +14,8 @@ The Rust path follows The Rust Programming Language and links to the stable offi
 
 The JavaScript path follows MDN's JavaScript guide and Web API documentation with original browser-focused lessons. All programming paths include English and Simplified Chinese lesson text; code examples and official documentation links remain in their original form.
 
+Lessons include editable examples, copy/reset controls, and a hands-on exercise. JavaScript snippets can run in an isolated browser preview; examples in other languages can be copied into a local compiler or interpreter.
+
 ## Run locally
 
 From the repository root, run `python -m http.server 8000` and open `http://localhost:8000`. The site uses plain HTML, CSS, and JavaScript; no build step or dependencies are required.
