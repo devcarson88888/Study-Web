@@ -1351,6 +1351,45 @@ const simplifiedChineseCourses = {
       ["在线程中运行任务", "启动线程，并使用 join 协调并发工作。", "标准库提供线程来并发运行相互独立的任务。已启动的线程可能比创建它的作用域活得更久；需要结果或确保任务结束时，应调用线程句柄的 join。", "所有权和 Send trait 有助于防止在线程间移动值时发生数据竞争。共享状态和执行顺序仍需要仔细设计。", "修改新线程中的闭包来计算一个值，再调用 join 并打印结果。"],
       ["构建一个小型 Rust 项目", "组合类型、集合、所有权和 Cargo，制作命令行应用。", "小型学习记录器可以用向量保存课程，用结构体表示每条课程记录，并通过方法更新完成状态。把输入解析与状态修改分成不同函数，便于测试。", "使用 Cargo 运行应用和测试。随着项目增长，可以拆分模块，用 Result 处理无效输入，并通过所有权明确每个值的生命周期。", "扩展记录器以添加任务、标记完成、拒绝未知任务，并测试核心操作。"]
     ]
+  ),
+  go: translatedCourse(
+    "从 Go 工具和语法开始，逐步学习包、接口、测试与并发，并构建命令行项目。",
+    [
+      ["安装 Go 并运行第一个命令", "安装 Go 工具链，并检查编译器和工作区。", "Go 发行版包含编译器、标准库以及 gofmt、go test 等工具。运行 go version 可以确认当前使用的工具链。", "Go 代码按包组织，大多数项目使用模块记录模块路径和依赖。", "从 Go 官方网站安装 Go，然后检查版本和环境。"],
+      ["编写 Go 程序并创建模块", "使用 package main 和 main 函数启动小型应用。", "可运行的 Go 程序使用 package main，并定义 func main 作为入口。fmt 包提供格式化输入输出。", "使用 go mod init 为项目创建模块。go run 可以构建并运行源文件或软件包。", "创建模块并打印问候语，然后使用 go run . 运行。"],
+      ["变量与基本类型", "使用 var 或 := 声明值，并让 Go 推断局部变量类型。", "需要明确声明时使用 var；在函数内可以用 := 声明并初始化局部变量。Go 会根据初始值推断类型。", "常用内置类型包括 string、bool、int 和 float64。已声明的变量必须使用，这有助于保持代码整洁。", "声明课程名、课程数和完成状态，然后打印这些值。"],
+      ["常量与类型转换", "为固定值命名，并显式转换数值类型。", "const 用于命名不会改变的值。Go 不会在不同数值类型之间自动转换。", "计算需要另一种类型时，使用 float64(count) 这样的显式转换。明确转换可以让操作一目了然。", "将整数测量值转换为 float64，再计算平均数。"],
+      ["条件判断与循环", "使用 if 和 switch 分支，并用 Go 的 for 循环重复操作。", "Go 使用 if 和 switch 进行分支判断。条件不需要括号，每个分支都必须使用大括号。", "Go 只有一种循环关键字：for。它可以使用计数器、作为 while 循环运行，或通过 range 遍历集合。", "用 for 打印 1 到 10 的数字，并跳过 3 的倍数。"],
+      ["函数与多个返回值", "声明带类型的参数，并返回一个或多个结果。", "函数签名会声明每个参数的类型和返回类型。Go 函数可以返回多个相关结果，常用于同时返回值和错误。", "使用能说明用途的函数名。规模较小的函数更容易测试和组合。", "编写一个把公里转换为米并返回结果的函数。"],
+      ["数组与切片", "使用固定长度数组或灵活切片处理有序数据。", "数组的长度是其类型的一部分。切片是数组上灵活的视图，通常用于可能增长的序列。", "append 会返回更新后的切片，因此要保存返回值。range 可以同时遍历索引和值。", "创建包含四个分数的切片，追加一个分数并计算总和。"],
+      ["映射与结构体", "用键关联值，并用具名字段定义记录。", "映射通过键保存值。需要判断键是否存在时，可以使用返回两个结果的查询形式。", "结构体将具名字段组合成一种新类型。复合字面量能清楚地说明每个字段如何初始化。", "定义 StudySession 结构体，并用切片保存多次学习记录。"],
+      ["方法与接口", "为类型添加行为，并用接口描述行为约定。", "方法是带接收者的函数。指针接收者可以更新所指向的值，也能避免复制较大的结构体。", "接口描述一组方法。类型只要实现这些方法就满足接口，无需显式声明。", "为自定义类型添加 Describe 方法，并通过接口调用它。"],
+      ["指针与错误", "使用指针传递地址，并通过错误值返回预期失败。", "指针保存值的地址。& 运算符取得地址，* 用于访问该地址中的值；Go 不允许指针运算。", "Go 通常将错误作为显式值返回。使用结果前先检查错误，向调用方传递失败时可以补充上下文。", "让 divide 拒绝负数，并在调用位置检查错误。"],
+      ["包与可复用代码", "把相关代码拆分到包中，并控制其他包可访问的名称。", "Go 包将同一目录下的源文件组织在一起。名称以大写字母开头时会导出，可供其他包使用。", "模块的 go.mod 文件声明模块路径和依赖。保持包的职责清晰，并避免导入循环。", "把辅助函数移入 lessons 包，并从 main 调用其导出函数。"],
+      ["泛型", "使用编译期类型参数编写可复用函数和类型。", "类型参数让函数或类型适用于多种具体类型，同时保留静态检查。约束会描述类型参数允许执行的操作。", "当相同逻辑确实适用于多种类型时再使用泛型。如果代码依赖的是行为而非一组值，接口仍然很有用。", "编写一个泛型函数，返回切片最后一个元素及其是否存在。"],
+      ["测试 Go 代码", "使用 testing 包和 go test 编写可重复运行的测试。", "Go 的 testing 包会识别名称以 Test 开头、位于 _test.go 文件中的函数。测试函数接收 *testing.T，并用 Errorf 等方法报告失败。", "运行 go test ./... 可以测试模块中的各个包。测试能在代码修改时保护原有行为。", "为零和负数添加测试，然后运行 go test ./...。"],
+      ["Goroutine 与通道", "并发运行任务，并通过通道传递结果。", "使用 go 关键字启动函数会创建 goroutine。通道可以在 goroutine 之间传递有类型的值，并协调执行。", "明确设计数据所有权和任务退出方式。谨慎使用缓冲通道，避免启动永远无法完成的工作。", "启动两个 goroutine 发送不同消息，再接收并打印两条消息。"],
+      ["构建小型 Go 命令行项目", "组合结构体、函数、错误和测试，制作学习记录器。", "小型学习记录器可以用切片保存学习记录，用函数添加和汇总记录，并通过错误拒绝无效时长。", "把计算与终端输入输出分开，便于测试。每次修改后都运行 gofmt 和 go test。", "添加记录、验证时长，并用多条记录测试总时长。"]
+    ]
+  ),
+  typescript: translatedCourse(
+    "为 JavaScript 添加静态类型，学习类型系统、函数、对象、模块和浏览器 API。",
+    [
+      ["配置 TypeScript", "安装编译器，并使用 TypeScript 工具检查 JavaScript 项目。", "TypeScript 为 JavaScript 添加静态类型检查。编译器 tsc 会检查源文件，并可为指定运行环境生成 JavaScript。", "使用 npm 初始化项目，并将 TypeScript 安装为开发依赖。把工具固定在项目中可以让构建更可重复。", "创建 TypeScript 项目，并查看 tsconfig.json 的设置。"],
+      ["类型标注与推断", "在有帮助时标注值的类型，并让 TypeScript 推断清晰的类型。", "类型标注描述变量可以保存哪些值。TypeScript 也会从初始值和表达式推断类型，因此在接口边界或有助于理解时再添加标注。", "类型检查发生在 JavaScript 运行之前。生成的 JavaScript 不包含 TypeScript 类型标注。", "为课程名、课程数和完成标记添加合适类型。"],
+      ["基本类型与数组", "表示常见值，并声明元素类型明确的数组。", "TypeScript 使用 string、number 和 boolean 等类型描述 JavaScript 值。数组可以写成 number[] 或 Array<number>。", "值的类型尚不确定时使用 unknown，并在使用前缩小类型范围。尽量避免 any，因为它会关闭相应的类型检查。", "创建学习时长数组并计算总时间。"],
+      ["联合类型与类型缩小", "允许值有多种类型，并在使用前判断实际类型。", "联合类型使用 | 描述一个值可能属于多种类型。对值执行的每种操作都必须适用于当前可能的类型。", "typeof、相等判断和 in 运算符等检查可以缩小类型范围。TypeScript 会在代码分支中跟踪这些检查结果。", "编写一个接受字符串或数字并返回可读标签的函数。"],
+      ["函数与参数类型", "标注函数输入和输出，包括可选参数。", "函数参数标注规定调用方可以传入的值。TypeScript 可以推断返回类型；显式写出公共函数的返回类型也能增强可读性。", "可选参数使用 ?，并且必须放在必需参数之后。提供默认值也会让调用方可以省略参数。", "创建一个有类型的函数，将摄氏温度转换为华氏温度。"],
+      ["对象类型与类型别名", "描述对象的形状，并使用具名类型别名复用它。", "对象类型会列出对象应具备的属性。类型别名可以为这种结构取一个便于复用的名称。", "可选属性使用 ?。TypeScript 会检查必需字段是否存在，以及每个属性的值是否兼容。", "定义 StudySession 类型，并创建包含主题和时长的值。"],
+      ["接口与结构化类型", "描述可复用的对象约定，并了解兼容的结构。", "接口描述对象应提供的属性和方法。类和对象字面量都可以通过具备所需结构来满足接口。", "TypeScript 使用结构化类型：兼容性由成员结构决定，而不是每次赋值都要显式声明 implements。", "创建 ReadingItem 接口，并编写一个符合接口的对象。"],
+      ["泛型", "使用类型参数保留输入和输出之间的类型关系。", "泛型函数使用类型参数连接输入和输出类型。编译器可以根据传入的值推断类型参数。", "当同一实现适用于多种类型，且仍需保留这些类型信息时，泛型就很有用。", "编写一个泛型函数，返回数组最后一个元素；数组为空时返回 undefined。"],
+      ["类与访问修饰符", "使用有类型的字段、构造函数和方法描述实例。", "类定义构造函数和实例方法。TypeScript 会在生成 JavaScript 前检查属性类型和构造参数。", "谨慎使用 public、protected 和 private。如果对象不需要继承或封装方法等类行为，简单对象类型可能更合适。", "创建包含书名和简短描述方法的 Book 类。"],
+      ["模块与导入", "将代码拆分到不同文件，并通过导入导出明确依赖。", "导出的声明可以从其他模块导入。模块把相关代码放在一起，并明确显示依赖关系。", "tsconfig.json 中的 module 设置会影响导入解析和输出方式。应选择与项目运行环境或打包工具匹配的设置。", "将辅助函数移入单独文件，导出后从入口文件导入。"],
+      ["Promise 与异步函数", "为异步结果标注类型，并用 async 和 await 处理失败。", "Promise<T> 表示稍后会得到一个 T 类型的值。async 函数返回 Promise，await 在函数内部读取已完成的值。", "异步操作可能失败时使用 try 和 catch。类型检查器可以帮助追踪每一步返回的值。", "编写一个异步函数，返回课程标题列表并打印结果。"],
+      ["为浏览器 DOM 添加类型", "使用浏览器 API 类型，并处理元素可能不存在的情况。", "TypeScript 包含浏览器 API 的类型声明。querySelector 可能返回 null，因此使用元素前应先检查结果。", "DOM 类型有助于发现属性拼写错误和不兼容的值，但不能替代对缺失元素或用户输入的运行时检查。", "按 id 选择按钮，确认它存在后再更新按钮文字。"],
+      ["配置 TypeScript 项目", "使用 tsconfig 设置和编译器检查保持项目一致。", "tsconfig.json 定义项目文件和编译选项。严格检查为新项目启用了一组实用的安全检查。", "运行 tsc --noEmit 可以检查类型而不生成输出。根据项目的构建方式组织源文件和生成文件。", "启用严格检查，并修复一个类型错误，而不是屏蔽它。"],
+      ["构建小型 TypeScript 项目", "组合类型数据、函数和模块，制作学习时长记录器。", "小型记录器可以使用 StudySession 类型、验证记录的函数，以及计算总分钟数的汇总函数。把计算与 DOM 更新或文件操作分开。", "启用严格类型检查，为边界情况编写测试，并在每次重要修改后编译项目。", "为非正时长添加验证，并编写总时长的测试。"]
+    ]
   )
 };
 
@@ -1403,6 +1442,284 @@ function getLessonDetails(lesson) {
     code: lesson[2]
   };
 }
+
+Object.assign(courses, {
+  go: {
+    name: "Go", badge: "Go", className: "go-icon", level: "Beginner", duration: "15 lessons",
+    cardDescription: "Learn Go's concise syntax, standard library, testing, and concurrency.",
+    description: "Start with Go tools and core syntax, then build reliable programs with packages, interfaces, tests, and concurrency.",
+    lessons: [
+      {
+        title: "Install Go and run your first command",
+        description: "Set up the Go toolchain and verify the compiler and workspace.",
+        content: ["The Go distribution includes the compiler, standard library, and tools such as gofmt and go test. The go version command confirms which toolchain is active.", "Go code is organized in packages, and most projects use modules to track their module path and dependencies."],
+        code: "go version\ngo env GOMOD",
+        practice: "Install Go from the official site, then check its version and environment.",
+        reference: "https://go.dev/doc/install",
+        referenceTitle: "Download and install Go"
+      },
+      {
+        title: "Write a Go program and create a module",
+        description: "Use package main and a main function to start a small application.",
+        content: ["A runnable Go program uses package main and defines func main as its entry point. The fmt package provides formatted input and output.", "Run go mod init once to create a module for a project. go run executes a source file or package while building it."],
+        code: "package main\n\nimport \"fmt\"\n\nfunc main() {\n    fmt.Println(\"Hello, Go!\")\n}",
+        practice: "Create a module, print a greeting, then run it with go run .",
+        reference: "https://go.dev/doc/tutorial/getting-started",
+        referenceTitle: "Getting started"
+      },
+      {
+        title: "Variables and basic types",
+        description: "Declare values with var or := and let Go infer local types.",
+        content: ["Use var when you want an explicit declaration; inside a function, := declares and initializes a local variable. Go infers the type from the initial value.", "Common built-in types include string, bool, int, and float64. A declared variable must be used, which helps keep packages tidy."],
+        code: "package main\n\nimport \"fmt\"\n\nfunc main() {\n    learner := \"Ada\"\n    lessonsDone := 3\n    var ready bool = true\n    fmt.Println(learner, lessonsDone, ready)\n}",
+        practice: "Declare a course name, a lesson count, and a Boolean completion flag, then print them.",
+        reference: "https://go.dev/tour/basics/8",
+        referenceTitle: "Variables"
+      },
+      {
+        title: "Constants and type conversions",
+        description: "Keep fixed values immutable and convert between numeric types explicitly.",
+        content: ["The const keyword gives a name to a value that does not change. Go does not automatically convert between different numeric types.", "Use a conversion such as float64(count) when a calculation needs another type. Conversions are explicit so the operation is easy to see."],
+        code: "package main\n\nimport \"fmt\"\n\nfunc main() {\n    const minutesPerHour = 60\n    hours := 2\n    total := float64(hours * minutesPerHour)\n    fmt.Println(total)\n}",
+        practice: "Convert a whole-number measurement to float64 before calculating its average.",
+        reference: "https://go.dev/tour/basics/11",
+        referenceTitle: "Constants"
+      },
+      {
+        title: "Conditions and loops",
+        description: "Branch with if and switch, and repeat work with Go's for loop.",
+        content: ["Go uses if and switch for branching. Conditions do not need parentheses, and braces are required around each branch.", "Go has one looping keyword: for. It can use a counter, behave like a while loop, or iterate over a collection with range."],
+        code: "package main\n\nimport \"fmt\"\n\nfunc main() {\n    for number := 1; number <= 5; number++ {\n        if number%2 == 0 {\n            fmt.Println(number, \"is even\")\n        }\n    }\n}",
+        practice: "Use a for loop to print the numbers from 1 through 10, skipping multiples of 3.",
+        reference: "https://go.dev/tour/flowcontrol/1",
+        referenceTitle: "For"
+      },
+      {
+        title: "Functions and multiple results",
+        description: "Define typed parameters and return one or more values.",
+        content: ["A function signature declares each parameter's type and any return types. Go functions can return several related results, which is often used for a value and an error.", "Choose names that explain a function's purpose. Small functions are easier to test and combine."],
+        code: "package main\n\nimport \"fmt\"\n\nfunc minutesToSeconds(minutes int) int {\n    return minutes * 60\n}\n\nfunc main() {\n    fmt.Println(minutesToSeconds(5))\n}",
+        practice: "Write a function that converts kilometers to meters and returns the result.",
+        reference: "https://go.dev/tour/basics/4",
+        referenceTitle: "Functions"
+      },
+      {
+        title: "Arrays and slices",
+        description: "Use fixed-size arrays or flexible slices to work with ordered values.",
+        content: ["An array has a fixed length that is part of its type. A slice describes a flexible view over an array and is the usual choice for a sequence that may grow.", "append returns the updated slice, so assign its result. range can iterate over both the index and value."],
+        code: "package main\n\nimport \"fmt\"\n\nfunc main() {\n    scores := []int{8, 10, 7}\n    scores = append(scores, 9)\n    for index, score := range scores {\n        fmt.Println(index, score)\n    }\n}",
+        practice: "Create a slice of four scores, append another score, and calculate the total.",
+        reference: "https://go.dev/tour/moretypes/7",
+        referenceTitle: "Slices"
+      },
+      {
+        title: "Maps and structs",
+        description: "Associate keys with values and define records with named fields.",
+        content: ["A map stores values by key. Use the two-result lookup form when you need to know whether a key was present.", "A struct groups named fields into a new type. Composite literals make it clear which values initialize each field."],
+        code: "package main\n\nimport \"fmt\"\n\ntype Lesson struct {\n    Title string\n    Done  bool\n}\n\nfunc main() {\n    lessons := map[string]Lesson{\n        \"go\": {Title: \"Maps and structs\", Done: true},\n    }\n    lesson, ok := lessons[\"go\"]\n    fmt.Println(ok, lesson.Title)\n}",
+        practice: "Define a StudySession struct and store several sessions in a slice.",
+        reference: "https://go.dev/tour/moretypes/19",
+        referenceTitle: "Maps"
+      },
+      {
+        title: "Methods and interfaces",
+        description: "Attach behavior to types and describe behavior with interfaces.",
+        content: ["A method is a function with a receiver. A pointer receiver can update the value it points to and avoids copying a larger struct.", "An interface describes a set of methods. A type satisfies an interface by implementing those methods; it does not need an explicit declaration."],
+        code: "package main\n\nimport \"fmt\"\n\ntype Counter struct{ Value int }\n\nfunc (c *Counter) Add(amount int) {\n    c.Value += amount\n}\n\ntype Adder interface{ Add(int) }\n\nfunc main() {\n    counter := Counter{}\n    var item Adder = &counter\n    item.Add(2)\n    fmt.Println(counter.Value)\n}",
+        practice: "Add a Describe method to a custom type and call it through an interface.",
+        reference: "https://go.dev/tour/methods/9",
+        referenceTitle: "Methods and interfaces"
+      },
+      {
+        title: "Pointers and errors",
+        description: "Use pointers to share an address and return errors for expected failures.",
+        content: ["A pointer stores the address of a value. The & operator takes an address and * accesses the value at that address; Go does not allow pointer arithmetic.", "Go commonly returns errors as explicit values. Check an error before using the result, and add context when passing a failure to a caller."],
+        code: "package main\n\nimport (\n    \"errors\"\n    \"fmt\"\n)\n\nfunc divide(total, count int) (int, error) {\n    if count == 0 {\n        return 0, errors.New(\"count must not be zero\")\n    }\n    return total / count, nil\n}\n\nfunc main() {\n    average, err := divide(12, 3)\n    if err != nil {\n        fmt.Println(err)\n        return\n    }\n    fmt.Println(average)\n}",
+        practice: "Make divide reject a negative count and check its error at the call site.",
+        reference: "https://go.dev/blog/error-handling-and-go",
+        referenceTitle: "Error handling and Go"
+      },
+      {
+        title: "Packages and reusable code",
+        description: "Split related code into packages and control what other packages can use.",
+        content: ["A package groups Go source files in one directory. A name that begins with an uppercase letter is exported and can be used from another package.", "A module's go.mod file declares its module path and dependencies. Keep package responsibilities focused and avoid import cycles."],
+        code: "module example.com/study\n\ngo 1.22",
+        practice: "Move a helper into a package named lessons and call its exported function from main.",
+        reference: "https://go.dev/doc/modules/layout",
+        referenceTitle: "Module layout"
+      },
+      {
+        title: "Generics",
+        description: "Write reusable functions and types with compile-time type parameters.",
+        content: ["Type parameters let a function or type work with several concrete types while preserving static checks. A constraint describes the operations permitted for a type parameter.", "Use generics when the same logic genuinely applies to multiple types. Interfaces remain useful when code depends on behavior rather than a family of values."],
+        code: "package main\n\nimport \"fmt\"\n\nfunc First[T any](items []T) (T, bool) {\n    if len(items) == 0 {\n        var zero T\n        return zero, false\n    }\n    return items[0], true\n}\n\nfunc main() {\n    lesson, ok := First([]string{\"Types\", \"Functions\"})\n    fmt.Println(lesson, ok)\n}",
+        practice: "Write a generic function that returns the last item and whether the slice was non-empty.",
+        reference: "https://go.dev/doc/tutorial/generics",
+        referenceTitle: "Getting started with generics"
+      },
+      {
+        title: "Testing Go code",
+        description: "Write repeatable tests with the testing package and go test.",
+        content: ["Go's testing package discovers functions named TestXxx in files ending with _test.go. A test receives *testing.T and uses methods such as Errorf to report failures.", "Run go test ./... to test packages in a module. Tests help protect behavior as code changes."],
+        code: "package lessons\n\nimport \"testing\"\n\nfunc Double(value int) int { return value * 2 }\n\nfunc TestDouble(t *testing.T) {\n    if got := Double(4); got != 8 {\n        t.Errorf(\"Double(4) = %d, want 8\", got)\n    }\n}",
+        practice: "Add tests for zero and a negative input, then run go test ./...",
+        reference: "https://go.dev/doc/tutorial/add-a-test",
+        referenceTitle: "Add a test"
+      },
+      {
+        title: "Goroutines and channels",
+        description: "Run work concurrently and pass results between goroutines.",
+        content: ["A goroutine is a lightweight concurrent function started with the go keyword. A channel can send typed values between goroutines and synchronize their work.", "Keep ownership and shutdown behavior clear. Use buffered channels only when their capacity is part of the design, and avoid starting work that can never finish."],
+        code: "package main\n\nimport \"fmt\"\n\nfunc main() {\n    result := make(chan string)\n    go func() { result <- \"done\" }()\n    fmt.Println(<-result)\n}",
+        practice: "Start two goroutines that send different messages, then receive and print both.",
+        reference: "https://go.dev/tour/concurrency/1",
+        referenceTitle: "Goroutines"
+      },
+      {
+        title: "Build a small Go command-line project",
+        description: "Combine structs, functions, errors, and tests in a simple tracker.",
+        content: ["A small study tracker can store sessions in a slice, use functions to add and summarize them, and reject invalid durations with errors.", "Keep the program easy to test by separating calculations from terminal input and output. Use gofmt and go test as part of each iteration."],
+        code: "package main\n\nimport \"fmt\"\n\ntype Session struct {\n    Topic   string\n    Minutes int\n}\n\nfunc totalMinutes(sessions []Session) int {\n    total := 0\n    for _, session := range sessions {\n        total += session.Minutes\n    }\n    return total\n}\n\nfunc main() {\n    sessions := []Session{{Topic: \"Go\", Minutes: 25}}\n    fmt.Println(totalMinutes(sessions))\n}",
+        practice: "Add sessions, validate their minutes, and test the total with multiple entries.",
+        reference: "https://go.dev/doc/tutorial/create-module",
+        referenceTitle: "Create a Go module"
+      }
+    ]
+  },
+  typescript: {
+    name: "TypeScript", badge: "TS", className: "typescript-icon", level: "Beginner", duration: "14 lessons",
+    cardDescription: "Add static types to JavaScript and build safer applications.",
+    description: "Learn TypeScript's type system, functions, objects, modules, and browser APIs by adding types to familiar JavaScript patterns.",
+    lessons: [
+      {
+        title: "Set up TypeScript",
+        description: "Install the compiler and check JavaScript with TypeScript tooling.",
+        content: ["TypeScript adds a static type checker to JavaScript. The TypeScript compiler, tsc, checks source files and can emit JavaScript for a chosen runtime.", "Start a project with npm and install TypeScript as a development dependency. Keeping tooling in the project makes builds reproducible."],
+        code: "npm init -y\nnpm install --save-dev typescript\nnpx tsc --init",
+        practice: "Create a TypeScript project and inspect its tsconfig.json settings.",
+        reference: "https://www.typescriptlang.org/download/",
+        referenceTitle: "Download TypeScript"
+      },
+      {
+        title: "Type annotations and inference",
+        description: "Annotate values when useful and let TypeScript infer clear types.",
+        content: ["A type annotation describes the values a variable can hold. TypeScript also infers types from initial values and expressions, so annotations are most useful at boundaries or where they clarify intent.", "Type checking happens before JavaScript runs. The emitted JavaScript does not contain TypeScript's type annotations."],
+        code: "let learner: string = \"Ada\";\nlet lessonsDone = 3;\nconst ready: boolean = true;\n\nconsole.log(learner, lessonsDone, ready);",
+        practice: "Add useful types to a course name, a lesson count, and a completion flag.",
+        reference: "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html",
+        referenceTitle: "Everyday types"
+      },
+      {
+        title: "Primitive types and arrays",
+        description: "Represent common values and describe arrays of a specific element type.",
+        content: ["TypeScript uses JavaScript values with types such as string, number, and boolean. Arrays can be written as number[] or Array<number>.", "Use unknown when a value's type is not yet known, then narrow it before use. Avoid any when possible because it disables checking for that value."],
+        code: "const scores: number[] = [8, 10, 7];\nconst labels: Array<string> = [\"read\", \"practice\"];\n\nscores.push(9);\nconsole.log(scores, labels);",
+        practice: "Create a typed array of lesson durations and calculate the total.",
+        reference: "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html#arrays",
+        referenceTitle: "Arrays"
+      },
+      {
+        title: "Union types and narrowing",
+        description: "Allow a value to have alternatives and check which one it is before use.",
+        content: ["A union type uses | to describe values that may be one of several types. A value must be valid for every operation performed on it.", "Narrowing uses checks such as typeof, equality, or an in-operator to establish which variant is present. TypeScript follows those checks through the relevant code branch."],
+        code: "function formatId(id: string | number): string {\n  if (typeof id === \"number\") {\n    return `#${id}`;\n  }\n  return id.toUpperCase();\n}\n\nconsole.log(formatId(12));",
+        practice: "Write a function that accepts a string or number and returns a readable label.",
+        reference: "https://www.typescriptlang.org/docs/handbook/2/narrowing.html",
+        referenceTitle: "Narrowing"
+      },
+      {
+        title: "Functions and parameter types",
+        description: "Type function inputs and outputs, including optional parameters.",
+        content: ["Function parameter annotations define what callers may pass. TypeScript can infer a return type, though an explicit return annotation can make a public function easier to understand.", "Optional parameters use ? and must come after required parameters. Default values also make a parameter optional to callers."],
+        code: "function minutesToSeconds(minutes: number): number {\n  return minutes * 60;\n}\n\nfunction greet(name: string, punctuation = \"!\"): string {\n  return `Hello, ${name}${punctuation}`;\n}\n\nconsole.log(minutesToSeconds(5), greet(\"Ada\"));",
+        practice: "Create a typed function that converts Celsius to Fahrenheit.",
+        reference: "https://www.typescriptlang.org/docs/handbook/2/functions.html",
+        referenceTitle: "More on functions"
+      },
+      {
+        title: "Object types and type aliases",
+        description: "Describe object shapes and reuse them with a named type alias.",
+        content: ["An object type lists the properties an object is expected to have. Type aliases give that shape a descriptive name that can be reused.", "Optional properties use ?. TypeScript checks that required fields exist and that each property has a compatible value."],
+        code: "type Lesson = {\n  title: string;\n  minutes: number;\n  completed?: boolean;\n};\n\nconst firstLesson: Lesson = {\n  title: \"Object types\",\n  minutes: 8\n};\n\nconsole.log(firstLesson.title);",
+        practice: "Define a StudySession type and create a value with a topic and duration.",
+        reference: "https://www.typescriptlang.org/docs/handbook/2/objects.html",
+        referenceTitle: "Object types"
+      },
+      {
+        title: "Interfaces and structural typing",
+        description: "Describe reusable object contracts and understand compatible shapes.",
+        content: ["An interface describes the properties and methods an object should provide. Classes and object literals can satisfy an interface by having the required shape.", "TypeScript uses structural typing: compatibility is based on members rather than an explicit implements relationship in every assignment."],
+        code: "interface Printable {\n  title: string;\n  print(): string;\n}\n\nconst lesson: Printable = {\n  title: \"Interfaces\",\n  print() {\n    return `Lesson: ${this.title}`;\n  }\n};\n\nconsole.log(lesson.print());",
+        practice: "Create a ReadingItem interface and an object that satisfies it.",
+        reference: "https://www.typescriptlang.org/docs/handbook/2/objects.html#interface",
+        referenceTitle: "Interface types"
+      },
+      {
+        title: "Generics",
+        description: "Preserve relationships between input and output types with type parameters.",
+        content: ["A generic function uses a type parameter to connect its input and output types. The compiler can infer the type argument from the values passed to the function.", "Use generics when an implementation works across different types without losing the information about those types."],
+        code: "function first<T>(items: T[]): T | undefined {\n  return items[0];\n}\n\nconst title = first([\"Types\", \"Functions\"]);\nconst score = first([8, 10, 7]);\nconsole.log(title, score);",
+        practice: "Write a generic function that returns the last item of an array, if present.",
+        reference: "https://www.typescriptlang.org/docs/handbook/2/generics.html",
+        referenceTitle: "Generics"
+      },
+      {
+        title: "Classes and access modifiers",
+        description: "Model instances with typed fields, constructors, and methods.",
+        content: ["A class defines a constructor and methods for its instances. TypeScript checks property types and constructor arguments before JavaScript is emitted.", "Use public, protected, and private with care. Prefer simple object types when an instance does not need class behavior such as inheritance or encapsulated methods."],
+        code: "class Counter {\n  private value = 0;\n\n  add(amount: number): void {\n    this.value += amount;\n  }\n\n  current(): number {\n    return this.value;\n  }\n}\n\nconst counter = new Counter();\ncounter.add(2);\nconsole.log(counter.current());",
+        practice: "Create a Book class with a title and a method that returns a short description.",
+        reference: "https://www.typescriptlang.org/docs/handbook/2/classes.html",
+        referenceTitle: "Classes"
+      },
+      {
+        title: "Modules and imports",
+        description: "Split code into files and make dependencies explicit with imports and exports.",
+        content: ["An exported declaration can be imported from another module. Modules keep related code together and make dependencies explicit.", "The module setting in tsconfig.json affects how TypeScript resolves and emits imports. Use a configuration that matches the runtime or bundler used by the project."],
+        code: "// lessons.ts\nexport function minutesToSeconds(minutes: number): number {\n  return minutes * 60;\n}\n\n// app.ts\nimport { minutesToSeconds } from \"./lessons\";\nconsole.log(minutesToSeconds(5));",
+        practice: "Move a helper function into its own file, export it, and import it from the entry point.",
+        reference: "https://www.typescriptlang.org/docs/handbook/2/modules.html",
+        referenceTitle: "Modules"
+      },
+      {
+        title: "Promises and async functions",
+        description: "Type asynchronous results and handle failures with async and await.",
+        content: ["A Promise<T> represents a value that will be available later. An async function returns a Promise, and await reads its fulfilled value inside the function.", "Use try and catch when an asynchronous operation can fail. The type checker helps track the values returned by each step."],
+        code: "async function loadTitle(): Promise<string> {\n  return \"TypeScript basics\";\n}\n\nasync function main(): Promise<void> {\n  const title = await loadTitle();\n  console.log(title);\n}\n\nmain();",
+        practice: "Write an async function that returns a list of lesson titles and print the result.",
+        reference: "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html#promises",
+        referenceTitle: "Promises"
+      },
+      {
+        title: "Type the browser DOM",
+        description: "Use browser API types and handle elements that might not exist.",
+        content: ["TypeScript includes declarations for browser APIs. A querySelector call may return null, so check the result before using an element.", "DOM types help catch misspelled properties and incompatible values, but they do not replace runtime checks for missing elements or user input."],
+        code: "const heading = document.querySelector(\"#page-title\");\n\nif (heading instanceof HTMLElement) {\n  heading.textContent = \"Ready to learn\";\n}",
+        practice: "Select a button by id, check that it exists, and update its text.",
+        reference: "https://www.typescriptlang.org/docs/handbook/dom-manipulation.html",
+        referenceTitle: "DOM manipulation"
+      },
+      {
+        title: "Configure a TypeScript project",
+        description: "Use tsconfig settings and compiler checks to keep a project consistent.",
+        content: ["A tsconfig.json file defines the files and compiler options for a TypeScript project. Strict checking enables a group of useful safeguards for new projects.", "Run tsc --noEmit to check types without writing output. Keep generated files and source files organized according to the project's build setup."],
+        code: "{\n  \"compilerOptions\": {\n    \"target\": \"ES2022\",\n    \"module\": \"ESNext\",\n    \"strict\": true,\n    \"noEmit\": true\n  },\n  \"include\": [\"src\"]\n}",
+        practice: "Enable strict checking and fix one type error instead of suppressing it.",
+        reference: "https://www.typescriptlang.org/tsconfig/",
+        referenceTitle: "TSConfig reference"
+      },
+      {
+        title: "Build a small TypeScript project",
+        description: "Combine typed data, functions, and modules in a study-session tracker.",
+        content: ["A small tracker can use a StudySession type, a function to validate entries, and a summary function to total minutes. Keep calculations separate from DOM updates or file operations.", "Use strict type checking, add a few tests for boundary cases, and compile the project after each meaningful change."],
+        code: "type StudySession = { topic: string; minutes: number };\n\nfunction totalMinutes(sessions: StudySession[]): number {\n  return sessions.reduce((total, session) => total + session.minutes, 0);\n}\n\nconst sessions: StudySession[] = [\n  { topic: \"TypeScript\", minutes: 25 },\n  { topic: \"Types\", minutes: 15 }\n];\n\nconsole.log(totalMinutes(sessions));",
+        practice: "Add validation for non-positive durations and write tests for the total.",
+        reference: "https://www.typescriptlang.org/docs/handbook/intro.html",
+        referenceTitle: "The TypeScript Handbook"
+      }
+    ]
+  }
+});
 
 function renderHome() {
   const search = document.querySelector("#language-search");
