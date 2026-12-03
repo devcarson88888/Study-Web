@@ -12,7 +12,7 @@ The C path follows Microsoft's C language and C runtime library documentation, w
 
 The Rust path follows The Rust Programming Language and links to the stable official documentation, with original lessons and examples for ownership, types, collections, error handling, testing, and concurrency.
 
-The JavaScript path follows MDN's JavaScript guide and Web API documentation with original browser-focused lessons. Programming lessons are in English, with a Simplified Chinese translation option available in the Python course.
+The JavaScript path follows MDN's JavaScript guide and Web API documentation with original browser-focused lessons. All programming paths include English and Simplified Chinese lesson text; code examples and official documentation links remain in their original form.
 
 ## Run locally
 
