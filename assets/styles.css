@@ -38,14 +38,15 @@ button { color: inherit; }
 .language-label span { font: 400 20px "DM Sans", sans-serif; }
 .language-nav .nav-link { height: 38px; }
 .language-dot { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 7px; font: 500 9px "DM Mono", monospace; }
-.dot-python, .python-icon { background: #f3edc8; color: #98711e; }
-.dot-java, .java-icon { background: #f7e4dc; color: #b35335; }
-.dot-cpp, .cpp-icon { background: #e5e8fb; color: #5865bd; }
-.dot-c, .c-icon { background: #dff0ec; color: #317e70; }
-.dot-rust, .rust-icon { background: #f4e3d4; color: #a45b32; }
-.dot-go, .go-icon { background: #dceff3; color: #24798d; }
-.dot-typescript, .typescript-icon { background: #e2e8f6; color: #49689d; }
-.dot-javascript, .javascript-icon { background: #f5edc7; color: #8d7118; }
+.dot-python, .python-icon { background-color: #f3edc8; background-image: url("language-logos/python.png"); color: #98711e; }
+.dot-java, .java-icon { background-color: #f7e4dc; background-image: url("language-logos/java.svg"); color: #b35335; }
+.dot-cpp, .cpp-icon { background-color: #e5e8fb; background-image: url("language-logos/cpp.svg"); color: #5865bd; }
+.dot-c, .c-icon { background-color: #dff0ec; background-image: url("language-logos/c.svg"); color: #317e70; }
+.dot-rust, .rust-icon { background-color: #f4e3d4; background-image: url("language-logos/rust.svg"); color: #a45b32; }
+.dot-go, .go-icon { background-color: #dceff3; background-image: url("language-logos/go.svg"); color: #24798d; }
+.dot-typescript, .typescript-icon { background-color: #e2e8f6; background-image: url("language-logos/typescript.svg"); color: #49689d; }
+.dot-javascript, .javascript-icon { background-color: #f5edc7; background-image: url("language-logos/javascript.svg"); color: #8d7118; }
+.language-dot, .course-icon { background-position: center; background-repeat: no-repeat; background-size: 82% 82%; font-size: 0; }
 .sidebar-bottom { margin-top: auto; }
 .streak-card { padding: 15px 14px 12px; border: 1px solid #e8eadf; border-radius: 11px; background: #fbfcf8; }
 .streak-top { display: flex; align-items: center; gap: 8px; }
@@ -101,7 +102,7 @@ h1 span { color: #70836f; }
 .section-kicker { color: #b5c8ac; font: 500 9px "DM Mono", monospace; letter-spacing: 1.1px; }
 .kicker-dot { display: inline-block; width: 6px; height: 6px; margin: 0 5px 1px 0; border-radius: 50%; background: #d9e8a4; }
 .continue-course { display: flex; align-items: center; gap: 12px; margin-top: 17px; }
-.course-icon { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 10px; font: 600 12px "DM Mono", monospace; }
+.course-icon { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 10px; font: 600 12px "DM Mono", monospace; font-size: 0; }
 .continue-course h2 { margin: 0; font: 600 17px "Manrope", sans-serif; letter-spacing: -.3px; }
 .continue-course p { margin: 4px 0 0; color: #c0c9be; font-size: 10px; }
 .continue-course p span { padding: 0 4px; color: #87988a; }
@@ -138,7 +139,7 @@ h1 span { color: #70836f; }
 .language-card:hover { transform: translateY(-3px); border-color: #d3dacd; box-shadow: 0 9px 20px rgba(42, 59, 43, .06); }
 .language-card[hidden] { display: none; }
 .language-card-top { display: flex; justify-content: space-between; align-items: center; }
-.language-card .course-icon { width: 34px; height: 34px; border-radius: 9px; font-size: 11px; }
+.language-card .course-icon { width: 34px; height: 34px; border-radius: 9px; font-size: 0; }
 .card-arrow { color: #aab1a9; font-size: 15px; }
 .language-card h3 { margin: 14px 0 5px; font: 700 14px "Manrope", sans-serif; }
 .language-card > p { min-height: 33px; margin: 0; color: #7e877e; font-size: 10px; line-height: 1.55; }
@@ -189,7 +190,7 @@ body.dark-theme .topics-copy > p:not(.eyebrow), body.dark-theme .language-card >
 .detail-hero .eyebrow { margin-bottom: 17px; }
 .detail-hero h1 { margin-bottom: 10px; font-size: clamp(36px, 5vw, 48px); }
 .detail-hero p { max-width: 470px; margin-bottom: 20px; color: #69786a; font-size: 12px; line-height: 1.7; }
-.detail-hero .course-icon { position: absolute; top: 25px; right: 25px; width: 49px; height: 49px; font-size: 15px; }
+.detail-hero .course-icon { position: absolute; top: 25px; right: 25px; width: 49px; height: 49px; font-size: 0; }
 .detail-meta { display: flex; gap: 17px; color: #677366; font: 10px "DM Mono", monospace; }
 .lesson-list { margin-top: 31px; }
 .lesson-list-heading { display: flex; justify-content: space-between; align-items: end; margin-bottom: 13px; }
